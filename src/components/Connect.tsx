@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { EMAIL, LINKEDIN, ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
@@ -50,7 +51,7 @@ export function Connect() {
   return (
     <footer id="connect" className="bg-canvas">
       <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(220px,0.7fr)] lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(200px,240px)_minmax(0,1.15fr)] lg:items-start">
           <Reveal>
             <h2 className="display text-[clamp(3rem,7vw,5.4rem)]">
               {t(ui.connectTitle, lang)}
@@ -59,6 +60,18 @@ export function Connect() {
             <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
               {t(ui.connectLead, lang)}
             </p>
+          </Reveal>
+
+          <Reveal delay={0.04}>
+            <figure className="mx-auto w-full max-w-[240px] border border-rule bg-surface lg:mx-0 lg:max-w-none">
+              <Image
+                src="/images/tong-connect.webp"
+                alt={t(ui.connectPortraitAlt, lang)}
+                width={1152}
+                height={1440}
+                className="aspect-[4/5] h-auto w-full object-cover"
+              />
+            </figure>
           </Reveal>
 
           <Reveal delay={0.06} className="space-y-5">
@@ -124,12 +137,10 @@ export function Connect() {
                 </p>
               </div>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.1}>
             <a
               href={`mailto:${EMAIL}`}
-              className="flex min-h-[220px] flex-col justify-between border border-ink p-5 transition-colors hover:border-accent hover:text-accent"
+              className="mt-2 flex min-h-[180px] flex-col justify-between border border-ink p-5 transition-colors hover:border-accent hover:text-accent"
             >
               <p className="display text-[2.4rem] leading-[0.9]">
                 {t(ui.ctaCard, lang)}

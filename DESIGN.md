@@ -44,7 +44,11 @@ When the document language is Thai, section titles switch to IBM Plex Sans Thai 
 
 ## Portrait
 
-The studio portrait is segmented with `rembg` (`birefnet-portrait`), edge-refined, and rendered as a high-contrast monochrome cutout over the solid emerald circle `#007A4D`. Original files remain in `public/images/tong-portrait.png` and `public/images/tong-portrait.webp`.
+Three studio photographs form the portrait system.
+
+- Hero: `public/images/tong-hero-cutout.webp`. The black-tee close-up is segmented with `rembg` (`birefnet-portrait`), edge-refined, and rendered as a high-contrast monochrome cutout over the solid emerald circle `#007A4D`. The cutout sits flush on the hero’s bottom hairline, with the crown gently breaking the circle. Shoulder edges stay sharp; the black tee is not faded into the paper.
+- Experience: `public/images/tong-fullbody-cutout.webp`. The full-length black-tee portrait is cut out the same way, stays beside Experience and Education while that section is read, and grounds on the section’s bottom hairline.
+- Connect: `public/images/tong-connect.webp`. The white-shirt portrait stays in natural warm colour inside a 4:5 hairline frame beside the public email and LinkedIn.
 
 ## Motion
 

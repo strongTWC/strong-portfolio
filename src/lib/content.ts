@@ -24,6 +24,14 @@ export const ui = {
     en: "Portrait of Tong Tawatchai",
     th: "ภาพบุคคลของตอง ธวัชชัย",
   },
+  fullbodyAlt: {
+    en: "Full-length studio portrait of Tong Tawatchai",
+    th: "ภาพเต็มตัวในสตูดิโอของตอง ธวัชชัย",
+  },
+  connectPortraitAlt: {
+    en: "Tong Tawatchai in a white shirt",
+    th: "ตอง ธวัชชัยในเสื้อเชิ้ตสีขาว",
+  },
   snapshotTitle: { en: "Verified snapshot", th: "ข้อมูลที่ยืนยันแล้ว" },
   selectedProjects: { en: "Selected projects", th: "ผลงานที่คัดสรร" },
   selectedLead: {

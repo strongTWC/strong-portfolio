@@ -8,6 +8,23 @@ import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
+const thaiCompounds = /(งานค้าปลีกลักชัวรี|ค้าปลีกลักชัวรี|ลักชัวรี)/g;
+
+function HeroCopy({ text, lang }: { text: string; lang: "en" | "th" }) {
+  if (lang !== "th") return text;
+  return text.split(thaiCompounds).map((part, index) =>
+    part === "งานค้าปลีกลักชัวรี" ||
+    part === "ค้าปลีกลักชัวรี" ||
+    part === "ลักชัวรี" ? (
+      <span key={`${part}-${index}`} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      <span key={`${part}-${index}`}>{part}</span>
+    ),
+  );
+}
+
 export function Hero() {
   const { lang } = useLanguage();
   const reduced = usePrefersReducedMotion();
@@ -24,15 +41,15 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate min-h-[100svh] overflow-hidden border-b border-rule"
+      className="relative isolate overflow-hidden border-b border-rule"
     >
-      <div className="mx-auto grid min-h-[100svh] w-full max-w-[1280px] items-end gap-8 px-5 pb-10 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:pb-16 lg:pt-8">
-        <div className="relative z-10 min-w-0">
+      <div className="mx-auto grid w-full max-w-[1280px] items-end lg:min-h-[calc(100svh-6.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+        <div className="relative z-10 min-w-0 px-5 pb-10 pt-10 sm:px-8 lg:self-center lg:pb-16 lg:pt-8">
           <motion.p
             className="text-sm font-medium tracking-[0.04em] text-accent"
             {...item(0.05)}
           >
-            {t(ui.eyebrow, lang)}
+            <HeroCopy text={t(ui.eyebrow, lang)} lang={lang} />
           </motion.p>
 
           <motion.h1
@@ -45,10 +62,10 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            className="mt-5 max-w-xl text-base font-medium text-ink sm:text-lg"
+            className="mt-5 max-w-xl text-base font-medium leading-7 text-ink sm:text-lg sm:leading-8"
             {...item(0.22)}
           >
-            {t(ui.positioning, lang)}
+            <HeroCopy text={t(ui.positioning, lang)} lang={lang} />
           </motion.p>
 
           <motion.div className="mt-5 h-px w-16 bg-accent" {...item(0.28)} />
@@ -77,10 +94,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative mx-auto flex h-[min(78vw,460px)] w-full max-w-[520px] items-end justify-center lg:h-[620px] lg:max-w-none">
+        <div className="relative flex h-[min(132vw,640px)] w-full items-end justify-center self-end lg:h-[min(84svh,780px)]">
           <motion.div
             aria-hidden="true"
-            className="absolute right-[8%] top-[8%] aspect-square w-[72%] rounded-full bg-accent lg:right-[6%] lg:top-[10%] lg:w-[78%]"
+            className="absolute bottom-[12%] left-1/2 aspect-square w-[min(86vw,470px)] -translate-x-1/2 rounded-full bg-accent lg:bottom-[10%] lg:w-[min(96%,600px,calc(100svh-15.5rem))]"
             animate={reduced ? undefined : { scale: [1, 1.025, 1] }}
             transition={
               reduced
@@ -89,18 +106,18 @@ export function Hero() {
             }
           />
           <motion.div
-            className="relative z-10 h-full w-[86%]"
+            className="relative z-10 flex h-full w-full items-end justify-center"
             initial={reduced ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="/images/tong-portrait-cutout.webp"
+              src="/images/tong-hero-cutout.webp"
               alt={t(ui.portraitAlt, lang)}
-              width={854}
-              height={1051}
+              width={1024}
+              height={1504}
               priority
-              className="h-full w-full object-contain object-bottom"
+              className="h-full w-auto max-w-none object-contain object-bottom"
             />
           </motion.div>
         </div>

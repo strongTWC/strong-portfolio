@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   courses,
   education,
@@ -22,7 +23,7 @@ export function Experience() {
       className="border-b border-rule"
       aria-labelledby="experience-title"
     >
-      <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pt-24 sm:px-8">
         <Reveal>
           <h2
             id="experience-title"
@@ -32,7 +33,19 @@ export function Experience() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className="mt-8 flex justify-center lg:hidden">
+          <Image
+            src="/images/tong-fullbody-cutout.webp"
+            alt={t(ui.fullbodyAlt, lang)}
+            width={424}
+            height={1429}
+            className="h-[min(58vh,440px)] w-auto object-contain object-bottom"
+          />
+        </div>
+
+        <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(220px,280px)]">
+          <div className="min-w-0 pb-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               {t(ui.formerExperience, lang)}
@@ -132,6 +145,20 @@ export function Experience() {
             </footer>
           </blockquote>
         </Reveal>
+          </div>
+
+          <div className="relative hidden lg:block">
+            <div className="sticky top-[4.75rem] flex h-[calc(100svh-4.75rem)] items-end justify-center">
+              <Image
+                src="/images/tong-fullbody-cutout.webp"
+                alt={t(ui.fullbodyAlt, lang)}
+                width={424}
+                height={1429}
+                className="h-[min(78svh,740px)] w-auto max-h-full object-contain object-bottom"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
