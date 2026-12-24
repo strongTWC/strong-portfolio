@@ -1,0 +1,342 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  featuredProjects,
+  projects,
+  ui,
+} from "@/lib/content";
+import { useLanguage } from "@/lib/language";
+import { t, type Project, type ProjectCategory } from "@/lib/types";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+import { Reveal } from "./Reveal";
+
+type Filter = "all" | ProjectCategory;
+
+const filters: { id: Filter; key: "filterAll" | "filterLd" | "filterInitiatives" | "filterApps" }[] = [
+  { id: "all", key: "filterAll" },
+  { id: "ld", key: "filterLd" },
+  { id: "initiative", key: "filterInitiatives" },
+  { id: "app", key: "filterApps" },
+];
+
+function categoryLabel(category: ProjectCategory, lang: "en" | "th") {
+  if (category === "ld") return t(ui.categoryLd, lang);
+  if (category === "initiative") return t(ui.categoryInitiative, lang);
+  return t(ui.categoryApp, lang);
+}
+
+export function Work() {
+  const { lang } = useLanguage();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [active, setActive] = useState<Project | null>(null);
+
+  const visible = useMemo(
+    () =>
+      filter === "all"
+        ? projects
+        : projects.filter((project) => project.category === filter),
+    [filter],
+  );
+
+  return (
+    <>
+      <section id="work" className="border-b border-rule" aria-labelledby="work-title">
+        <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                01 — 03
+              </p>
+              <h2
+                id="work-title"
+                className="display mt-3 text-[clamp(2.8rem,6vw,4.6rem)]"
+              >
+                {t(ui.selectedProjects, lang)}
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-7 text-muted">
+                {t(ui.selectedLead, lang)}
+              </p>
+              <a
+                href="#archive"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent"
+              >
+                {t(ui.viewArchive, lang)}
+                <ArrowRight className="size-4" strokeWidth={1.6} />
+              </a>
+            </Reveal>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {featuredProjects.map((project, index) => (
+                <Reveal key={project.slug} delay={index * 0.06}>
+                  <ProjectCard
+                    project={project}
+                    onOpen={() => setActive(project)}
+                    featured
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="archive"
+        className="border-b border-rule bg-surface"
+        aria-labelledby="archive-title"
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
+          <Reveal>
+            <h2
+              id="archive-title"
+              className="display text-[clamp(2.6rem,5vw,4.2rem)]"
+            >
+              {t(ui.archiveTitle, lang)}
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+              {t(ui.archiveLead, lang)}
+            </p>
+          </Reveal>
+
+          <div
+            className="mt-8 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label={t(ui.archiveTitle, lang)}
+          >
+            {filters.map((item) => {
+              const selected = filter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setFilter(item.id)}
+                  className={`min-h-11 border px-4 text-sm font-medium transition-colors ${
+                    selected
+                      ? "border-accent bg-accent text-surface"
+                      : "border-rule bg-canvas text-ink hover:border-accent"
+                  }`}
+                >
+                  {t(ui[item.key], lang)}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((project) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                onOpen={() => setActive(project)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CaseDrawer project={active} onClose={() => setActive(null)} />
+    </>
+  );
+}
+
+function ProjectCard({
+  project,
+  onOpen,
+  featured = false,
+}: {
+  project: Project;
+  onOpen: () => void;
+  featured?: boolean;
+}) {
+  const { lang } = useLanguage();
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`group flex h-full min-h-[220px] w-full flex-col border border-rule bg-canvas p-5 text-left transition-colors hover:border-accent ${
+        featured ? "min-h-[280px]" : ""
+      }`}
+    >
+      <div className="flex flex-col items-start gap-3">
+        <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
+        <span className="bg-accent-soft px-2 py-1 text-[11px] font-semibold leading-5 text-accent">
+          {t(project.status, lang)}
+        </span>
+      </div>
+      <div className="mt-5 h-px w-10 bg-accent transition-all group-hover:w-16" />
+      <h3 className="mt-4 text-lg font-semibold leading-snug text-ink">
+        {t(project.title, lang)}
+      </h3>
+      <p className="mt-2 text-sm text-muted">{t(project.kicker, lang)}</p>
+      <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
+        {t(project.summary, lang)}
+      </p>
+      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent">
+        {project.href ? t(ui.liveDemo, lang) : t(ui.openCase, lang)}
+        {project.href ? (
+          <ArrowUpRight className="size-4" strokeWidth={1.6} />
+        ) : (
+          <ArrowRight className="size-4" strokeWidth={1.6} />
+        )}
+      </span>
+    </button>
+  );
+}
+
+function CaseDrawer({
+  project,
+  onClose,
+}: {
+  project: Project | null;
+  onClose: () => void;
+}) {
+  const { lang } = useLanguage();
+  const reduced = usePrefersReducedMotion();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!project) return;
+    lastFocus.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const dialog = document.querySelector<HTMLElement>("[role='dialog']");
+      if (!dialog) return;
+      const focusable = dialog.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+      lastFocus.current?.focus();
+    };
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project ? (
+        <motion.div
+          className="fixed inset-0 z-50 flex justify-end"
+          initial={reduced ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <button
+            type="button"
+            className="absolute inset-0 bg-ink/35"
+            aria-label={t(ui.close, lang)}
+            onClick={onClose}
+          />
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-title"
+            className="relative z-10 flex h-full w-full max-w-[520px] flex-col overflow-y-auto border-l border-rule bg-canvas"
+            initial={reduced ? false : { x: 40 }}
+            animate={{ x: 0 }}
+            exit={{ x: 40 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="flex items-center justify-between border-b border-rule px-5 py-4">
+              <p className="display-latin tabular text-3xl">{project.index}</p>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={onClose}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-rule"
+              >
+                <X strokeWidth={1.5} />
+                <span className="sr-only">{t(ui.close, lang)}</span>
+              </button>
+            </div>
+
+            <div className="flex flex-1 flex-col px-5 py-6">
+              <div className="flex flex-wrap gap-2">
+                <span className="border border-rule px-2 py-1 text-xs font-semibold text-muted">
+                  {categoryLabel(project.category, lang)}
+                </span>
+                <span className="bg-accent-soft px-2 py-1 text-xs font-semibold text-accent">
+                  {t(project.status, lang)}
+                </span>
+              </div>
+              <h2 id="case-title" className="mt-4 text-2xl font-semibold leading-snug">
+                {t(project.title, lang)}
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                {t(project.summary, lang)}
+              </p>
+
+              <DrawerBlock label={t(ui.context, lang)} body={t(project.context, lang)} />
+              <DrawerBlock
+                label={t(ui.framework, lang)}
+                body={t(project.framework, lang)}
+              />
+
+              <div className="mt-6 border-t border-rule pt-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  {t(ui.deliverables, lang)}
+                </p>
+                <ul className="mt-3 space-y-2">
+                  {project.deliverables.map((item) => (
+                    <li
+                      key={item.en}
+                      className="border-b border-rule pb-2 text-sm leading-6 text-ink"
+                    >
+                      {t(item, lang)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {project.href ? (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-semibold text-surface transition-colors hover:bg-accent-hover"
+                >
+                  {t(ui.openLive, lang)}
+                  <ArrowUpRight className="size-4" strokeWidth={1.6} />
+                </a>
+              ) : null}
+            </div>
+          </motion.aside>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+function DrawerBlock({ label, body }: { label: string; body: string }) {
+  return (
+    <div className="mt-6 border-t border-rule pt-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+        {label}
+      </p>
+      <p className="mt-2 text-sm leading-7 text-ink">{body}</p>
+    </div>
+  );
+}

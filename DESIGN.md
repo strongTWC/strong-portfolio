@@ -1,0 +1,63 @@
+# Design system
+
+Editorial Swiss portfolio for Tong Tawatchai. Warm paper canvas, condensed display type, one emerald accent, hairline structure.
+
+## Palette
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Canvas | `#F2F2F0` | Page background |
+| Surface | `#FAFAF8` | Archive band, quote box |
+| Ink | `#141414` | Primary text |
+| Muted | `#5E605D` | Secondary text. Contrast on `#F2F2F0` is above 4.5:1 |
+| Rule | `rgba(20, 20, 20, 0.14)` | Hairline dividers |
+| Accent | `#007A4D` | Emerald circle, primary actions, active language |
+| Accent hover | `#00613D` | Hover on emerald actions |
+| Accent soft | `rgba(0, 122, 77, 0.08)` | Status tags only |
+
+No gradients, neon glow, glass panels, or secondary accent colours.
+
+## Typography
+
+- Display (Latin wordmark, indices, numerals): `Barlow Condensed` 700/800
+- Body and UI (English): `Plus Jakarta Sans` 400/500/600/700
+- Thai: `IBM Plex Sans Thai` 400/500/600/700
+- Thai body line-height: `1.7`
+- Thai headings line-height: `1.35` minimum
+- Dates and project numbers: `tabular-nums`
+- Headings: `text-wrap: balance`
+- Body: `text-wrap: pretty`
+- Uppercase is reserved for condensed Latin poster display and small index labels
+
+When the document language is Thai, section titles switch to IBM Plex Sans Thai so vowels and tone marks are not clipped. The hero wordmark `TONG TAWATCHAI` stays in Barlow Condensed.
+
+## Spacing and layout
+
+- Page max width: `1280px`
+- Horizontal padding: `20px` mobile, `32px` from `sm`
+- Section padding: `64px` vertical
+- Header height: `72px` minimum
+- Touch targets: `44px` minimum
+- Hero: `min-h-[100svh]`
+- Hairline grid for the verified snapshot strip
+- Case studies open in a right-hand drawer
+
+## Portrait
+
+The studio portrait is segmented with `rembg` (`birefnet-portrait`), edge-refined, and rendered as a high-contrast monochrome cutout over the solid emerald circle `#007A4D`. Original files remain in `public/images/tong-portrait.png` and `public/images/tong-portrait.webp`.
+
+## Motion
+
+Staggered hero reveal, a slow breath on the emerald circle, hairline hover on project cards, and drawer transitions. All motion yields to `prefers-reduced-motion`.
+
+## Content governance
+
+Only verified profile facts are shown.
+
+Do not add unverified KPIs, percentage skill bars, earlier employers, a year-by-year CHANEL title history, a private phone number, a home address, or an unconfirmed legal surname. Display name is **Tong Tawatchai** / **ตอง ธวัชชัย**.
+
+CHANEL is former experience (`Aug 2016 – Aug 2026`), not a current-employer headline.
+
+Completed initiatives are described qualitatively. The skincare project does not claim causal sales uplift.
+
+ITU Academy is labelled as a course-completion badge, not a certification.

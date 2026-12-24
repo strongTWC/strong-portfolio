@@ -1,0 +1,151 @@
+"use client";
+
+import { ArrowRight, Check, Copy, Mail, MapPin } from "lucide-react";
+import { useState } from "react";
+import { EMAIL, LINKEDIN, ui } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
+import { t } from "@/lib/types";
+import { Reveal } from "./Reveal";
+
+function LinkedInIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="3.5" width="17" height="17" />
+      <path d="M8 10.5V16.5" />
+      <path d="M8 7.8v.2" />
+      <path d="M12 16.5v-3.4c0-1.3.8-2.1 1.9-2.1 1.2 0 1.9.8 1.9 2.1v3.4" />
+    </svg>
+  );
+}
+
+export function Connect() {
+  const { lang } = useLanguage();
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = EMAIL;
+      field.setAttribute("readonly", "");
+      field.style.position = "absolute";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand("copy");
+      document.body.removeChild(field);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  }
+
+  return (
+    <footer id="connect" className="bg-canvas">
+      <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)_minmax(220px,0.7fr)] lg:items-start">
+          <Reveal>
+            <h2 className="display text-[clamp(3rem,7vw,5.4rem)]">
+              {t(ui.connectTitle, lang)}
+            </h2>
+            <div className="mt-4 h-px w-16 bg-accent" />
+            <p className="mt-5 max-w-sm text-sm leading-7 text-muted">
+              {t(ui.connectLead, lang)}
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.06} className="space-y-5">
+            <div className="flex items-start gap-3 border-t border-rule pt-4">
+              <Mail className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  {t(ui.email, lang)}
+                </p>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="mt-1 inline-flex min-h-11 items-center break-all text-sm font-medium text-ink hover:text-accent"
+                >
+                  {EMAIL}
+                </a>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex min-h-11 items-center gap-2 border border-rule px-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    {copied ? (
+                      <Check className="size-4" strokeWidth={1.6} />
+                    ) : (
+                      <Copy className="size-4" strokeWidth={1.6} />
+                    )}
+                    {copied ? t(ui.copied, lang) : t(ui.copyEmail, lang)}
+                  </button>
+                  <p className="sr-only" aria-live="polite">
+                    {copied ? t(ui.copied, lang) : ""}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 border-t border-rule pt-4">
+              <span className="mt-1 text-accent">
+                <LinkedInIcon />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  {t(ui.linkedin, lang)}
+                </p>
+                <a
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-ink hover:text-accent"
+                >
+                  linkedin.com/in/tawatchaij
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 border-t border-rule pt-4">
+              <MapPin className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  {t(ui.locationLabel, lang)}
+                </p>
+                <p className="mt-1 text-sm font-medium text-ink">
+                  {t(ui.location, lang)}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex min-h-[220px] flex-col justify-between border border-ink p-5 transition-colors hover:border-accent hover:text-accent"
+            >
+              <p className="display text-[2.4rem] leading-[0.9]">
+                {t(ui.ctaCard, lang)}
+              </p>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold">
+                {t(ui.letsConnect, lang)}
+                <ArrowRight className="size-4" strokeWidth={1.6} />
+              </span>
+            </a>
+          </Reveal>
+        </div>
+
+        <p className="mt-12 border-t border-rule pt-5 text-sm text-muted">
+          {t(ui.copyright, lang)}
+        </p>
+      </div>
+    </footer>
+  );
+}
