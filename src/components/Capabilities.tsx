@@ -32,7 +32,7 @@ export function Capabilities() {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2">
           <Reveal>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+            <h3 className="eyebrow text-sm font-semibold uppercase tracking-[0.14em] text-muted">
               {t(ui.competencies, lang)}
             </h3>
             <ol className="mt-4">
@@ -56,7 +56,7 @@ export function Capabilities() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
+            <h3 className="eyebrow text-sm font-semibold uppercase tracking-[0.14em] text-muted">
               {t(ui.frameworksTools, lang)}
             </h3>
 
@@ -66,7 +66,7 @@ export function Capabilities() {
                 {frameworks.map((item) => (
                   <li
                     key={item}
-                    className="border border-rule px-3 py-2 text-sm text-ink"
+                    className="rounded-[4px] border border-rule px-3 py-2 text-sm text-ink"
                   >
                     {lang === "th" ? frameworksTh[item] : item}
                   </li>
@@ -80,7 +80,7 @@ export function Capabilities() {
                 {tools.map((item) => (
                   <li
                     key={item}
-                    className="border border-rule px-3 py-2 text-sm text-ink"
+                    className="rounded-[4px] border border-rule px-3 py-2 text-sm text-ink"
                   >
                     {item}
                   </li>

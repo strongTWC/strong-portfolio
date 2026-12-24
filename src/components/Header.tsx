@@ -43,16 +43,20 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors hover:text-accent"
+              className="group relative inline-flex min-h-11 items-center text-sm font-medium text-ink transition-colors duration-150 hover:text-accent"
             >
               {t(ui[link.key], lang)}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-accent transition-transform duration-150 group-hover:scale-x-100"
+              />
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
           <div
-            className="inline-flex min-h-11 items-center border border-rule p-1"
+            className="inline-flex items-center rounded-[6px] border border-rule bg-canvas p-[3px]"
             role="group"
             aria-label={t(ui.language, lang)}
           >
@@ -64,7 +68,7 @@ export function Header() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={active}
-                  className={`min-h-9 min-w-11 px-3 text-sm font-semibold uppercase tracking-[0.08em] transition-colors ${
+                  className={`min-h-[34px] min-w-[42px] rounded-[4px] px-2.5 text-[12.5px] font-bold uppercase transition-all duration-150 active:scale-[0.97] ${
                     active
                       ? "bg-accent text-surface"
                       : "text-muted hover:text-ink"
@@ -78,7 +82,7 @@ export function Header() {
 
           <button
             type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-rule md:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[6px] border border-rule transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-[0.98] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}

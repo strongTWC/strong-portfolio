@@ -22,7 +22,15 @@
   --color-accent-soft: var(--accent-soft);
   --font-display: var(--font-barlow);
   --font-sans: var(--font-jakarta);
-  --font-thai: var(--font-plex-thai);
+  --font-thai: var(--font-anuphan);
+}
+
+@layer base {
+  button,
+  [role="button"],
+  a[href] {
+    cursor: pointer;
+  }
 }
 
 * {
@@ -44,14 +52,14 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", var(--font-anuphan), "Anuphan", sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
 
 html[lang="th"] body {
-  font-family: var(--font-plex-thai), "IBM Plex Sans Thai", sans-serif;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", var(--font-anuphan), "Anuphan", sans-serif;
   line-height: 1.7;
 }
 
@@ -111,10 +119,22 @@ html[lang="th"] h4 {
 }
 
 html[lang="th"] .display {
-  font-family: var(--font-plex-thai), "IBM Plex Sans Thai", sans-serif;
+  font-family: var(--font-anuphan), "Anuphan", sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.3;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[lang="th"] .eyebrow,
+html[lang="th"] .tracking-\[0\.14em\],
+html[lang="th"] .tracking-\[0\.16em\] {
+  letter-spacing: 0.01em;
   text-transform: none;
 }
 

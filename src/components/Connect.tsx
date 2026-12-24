@@ -77,21 +77,21 @@ export function Connect() {
           <Reveal delay={0.06} className="space-y-5">
             <div className="flex items-start gap-3 border-t border-rule pt-4">
               <Mail className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              <div className="min-w-0 flex-1">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   {t(ui.email, lang)}
                 </p>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="mt-1 inline-flex min-h-11 items-center break-all text-sm font-medium text-ink hover:text-accent"
-                >
-                  {EMAIL}
-                </a>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="inline-flex min-h-11 items-center break-all text-sm font-medium text-ink hover:text-accent"
+                  >
+                    {EMAIL}
+                  </a>
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex min-h-11 items-center gap-2 border border-rule px-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-rule px-3 text-sm font-semibold text-ink transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-[0.98]"
                   >
                     {copied ? (
                       <Check className="size-4" strokeWidth={1.6} />
@@ -112,7 +112,7 @@ export function Connect() {
                 <LinkedInIcon />
               </span>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   {t(ui.linkedin, lang)}
                 </p>
                 <a
@@ -129,7 +129,7 @@ export function Connect() {
             <div className="flex items-start gap-3 border-t border-rule pt-4">
               <MapPin className="mt-1 size-5 shrink-0 text-accent" strokeWidth={1.5} />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   {t(ui.locationLabel, lang)}
                 </p>
                 <p className="mt-1 text-sm font-medium text-ink">
@@ -140,14 +140,17 @@ export function Connect() {
 
             <a
               href={`mailto:${EMAIL}`}
-              className="mt-2 flex min-h-[180px] flex-col justify-between border border-ink p-5 transition-colors hover:border-accent hover:text-accent"
+              className="group mt-2 flex min-h-[180px] flex-col justify-between rounded-[6px] border border-ink/80 p-5 transition-all duration-150 hover:border-accent hover:bg-accent-soft/40 active:scale-[0.99]"
             >
               <p className="display text-[2.4rem] leading-[0.9]">
                 {t(ui.ctaCard, lang)}
               </p>
               <span className="inline-flex items-center gap-2 text-sm font-semibold">
                 {t(ui.letsConnect, lang)}
-                <ArrowRight className="size-4" strokeWidth={1.6} />
+                <ArrowRight
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                  strokeWidth={1.6}
+                />
               </span>
             </a>
           </Reveal>

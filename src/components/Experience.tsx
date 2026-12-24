@@ -47,7 +47,7 @@ export function Experience() {
           <div className="min-w-0 pb-16">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
               {t(ui.formerExperience, lang)}
             </p>
             <div className="mt-4 border-t border-rule pt-5">
@@ -76,7 +76,7 @@ export function Experience() {
 
           <div className="space-y-10">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
                 {t(ui.education, lang)}
               </p>
               <div className="mt-4 border-t border-rule pt-5">
@@ -88,7 +88,7 @@ export function Experience() {
             </Reveal>
 
             <Reveal delay={0.05}>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
                 {t(ui.development, lang)}
               </p>
               <ul className="mt-4">
@@ -106,24 +106,24 @@ export function Experience() {
 
         <Reveal className="mt-12 grid gap-8 border-t border-rule pt-8 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
               {t(ui.languages, lang)}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {languages.map((item) => (
-                <li key={item.en} className="border border-rule px-3 py-2 text-sm">
+                <li key={item.en} className="rounded-[4px] border border-rule px-3 py-2 text-sm">
                   {t(item, lang)}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+            <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
               {t(ui.openTo, lang)}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {openRoles.map((role) => (
-                <li key={role} className="border border-rule px-3 py-2 text-sm">
+                <li key={role} className="rounded-[4px] border border-rule px-3 py-2 text-sm">
                   {role}
                 </li>
               ))}
@@ -132,8 +132,8 @@ export function Experience() {
           </div>
         </Reveal>
 
-        <Reveal className="mt-12 border border-rule bg-surface p-6 sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+        <Reveal className="mt-12 rounded-[6px] border border-rule bg-surface p-6 sm:p-8">
+          <p className="text-xs font-semibold uppercase eyebrow tracking-[0.16em] text-muted">
             {t(ui.quoteLabel, lang)}
           </p>
           <blockquote className="mt-4">

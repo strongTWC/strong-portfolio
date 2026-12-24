@@ -218,7 +218,7 @@ export const frameworksTh: Record<(typeof frameworks)[number], string> = {
 };
 
 export const tools = [
-  "Dashbot (Power BI)",
+  "Dashboard (Power BI)",
   "Power BI",
   "Excel",
   "Google Sheets & Forms",
@@ -250,8 +250,8 @@ export const experience = {
       th: "สนับสนุนการโค้ชหน้างานด้วยการสังเกตอย่างเป็นระบบและการตั้งคำถามติดตาม",
     },
     {
-      en: "Retail KPI analysis via Dashbot (Power BI) to identify training needs (TNA) and coaching focus",
-      th: "วิเคราะห์ตัวชี้วัดค้าปลีกผ่าน Dashbot (Power BI) เพื่อระบุความต้องการฝึกอบรม (TNA) และจุดเน้นการโค้ช",
+      en: "Retail KPI analysis via Dashboard (Power BI) to identify training needs (TNA) and coaching focus",
+      th: "วิเคราะห์ตัวชี้วัดค้าปลีกผ่าน Dashboard (Power BI) เพื่อระบุความต้องการฝึกอบรม (TNA) และจุดเน้นการโค้ช",
     },
   ] satisfies Localized[],
 };

@@ -21,7 +21,8 @@ No gradients, neon glow, glass panels, or secondary accent colours.
 
 - Display (Latin wordmark, indices, numerals): `Barlow Condensed` 700/800
 - Body and UI (English): `Plus Jakarta Sans` 400/500/600/700
-- Thai: `IBM Plex Sans Thai` 400/500/600/700
+- Thai: `Anuphan` 400/500/600/700
+- Mixed stack: English stays in Plus Jakarta Sans; Thai glyphs fall through to Anuphan
 - Thai body line-height: `1.7`
 - Thai headings line-height: `1.35` minimum
 - Dates and project numbers: `tabular-nums`
@@ -29,7 +30,11 @@ No gradients, neon glow, glass panels, or secondary accent colours.
 - Body: `text-wrap: pretty`
 - Uppercase is reserved for condensed Latin poster display and small index labels
 
-When the document language is Thai, section titles switch to IBM Plex Sans Thai so vowels and tone marks are not clipped. The hero wordmark `TONG TAWATCHAI` stays in Barlow Condensed.
+When the document language is Thai, section titles switch to Anuphan so vowels and tone marks are not clipped. Thai eyebrow and section labels drop wide tracking and use `letter-spacing: 0.01em` with no uppercase transform. The hero wordmark `TONG TAWATCHAI` stays in Barlow Condensed.
+
+## Controls
+
+Buttons, the language switch, filter tabs, and project cards use a subtle `4–6px` radius. Primary actions are `6px` with a short hover lift; chips and status badges are `4px`. Focus stays on the emerald `2px` outline.
 
 ## Spacing and layout
 
@@ -52,7 +57,7 @@ Three studio photographs form the portrait system.
 
 ## Motion
 
-Staggered hero reveal, a slow breath on the emerald circle, hairline hover on project cards, and drawer transitions. All motion yields to `prefers-reduced-motion`.
+Staggered hero reveal, a slow breath on the emerald circle, hairline hover on project cards, button press scale, and drawer transitions. All motion yields to `prefers-reduced-motion`.
 
 ## Content governance
 

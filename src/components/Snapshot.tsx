@@ -14,7 +14,7 @@ export function Snapshot() {
         <Reveal>
           <p
             id="snapshot-title"
-            className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"
+            className="eyebrow text-xs font-semibold uppercase tracking-[0.16em] text-muted"
           >
             {t(ui.snapshotTitle, lang)}
           </p>

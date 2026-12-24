@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, IBM_Plex_Sans_Thai, Plus_Jakarta_Sans } from "next/font/google";
+import { Anuphan, Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
 import "./globals.css";
 
@@ -17,10 +17,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const plexThai = IBM_Plex_Sans_Thai({
+const anuphan = Anuphan({
   subsets: ["thai", "latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-thai",
+  variable: "--font-anuphan",
   display: "swap",
 });
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${jakarta.variable} ${plexThai.variable} h-full antialiased`}
+      className={`${barlow.variable} ${jakarta.variable} ${anuphan.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-canvas text-ink">
         <LanguageProvider>{children}</LanguageProvider>

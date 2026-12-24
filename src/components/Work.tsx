@@ -47,7 +47,7 @@ export function Work() {
         <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+              <p className="eyebrow text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 01 — 03
               </p>
               <h2
@@ -115,10 +115,10 @@ export function Work() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setFilter(item.id)}
-                  className={`min-h-11 border px-4 text-sm font-medium transition-colors ${
+                  className={`min-h-[38px] rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
                     selected
-                      ? "border-accent bg-accent text-surface"
-                      : "border-rule bg-canvas text-ink hover:border-accent"
+                      ? "border-accent bg-accent font-semibold text-surface"
+                      : "border-rule bg-canvas text-ink hover:border-accent hover:text-accent"
                   }`}
                 >
                   {t(ui[item.key], lang)}
@@ -159,13 +159,13 @@ function ProjectCard({
     <button
       type="button"
       onClick={onOpen}
-      className={`group flex h-full min-h-[220px] w-full flex-col border border-rule bg-canvas p-5 text-left transition-colors hover:border-accent ${
+      className={`group flex h-full min-h-[220px] w-full flex-col rounded-[6px] border border-rule bg-canvas p-5 text-left transition-all duration-150 hover:border-accent hover:shadow-[0_6px_18px_rgba(20,20,20,0.06)] active:scale-[0.99] ${
         featured ? "min-h-[280px]" : ""
       }`}
     >
       <div className="flex flex-col items-start gap-3">
         <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
-        <span className="bg-accent-soft px-2 py-1 text-[11px] font-semibold leading-5 text-accent">
+        <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-[11px] font-semibold leading-5 text-accent">
           {t(project.status, lang)}
         </span>
       </div>
@@ -266,7 +266,7 @@ function CaseDrawer({
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center border border-rule"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[6px] border border-rule transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-[0.98]"
               >
                 <X strokeWidth={1.5} />
                 <span className="sr-only">{t(ui.close, lang)}</span>
@@ -275,10 +275,10 @@ function CaseDrawer({
 
             <div className="flex flex-1 flex-col px-5 py-6">
               <div className="flex flex-wrap gap-2">
-                <span className="border border-rule px-2 py-1 text-xs font-semibold text-muted">
+                <span className="rounded-[4px] border border-rule px-2 py-1 text-xs font-semibold text-muted">
                   {categoryLabel(project.category, lang)}
                 </span>
-                <span className="bg-accent-soft px-2 py-1 text-xs font-semibold text-accent">
+                <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold text-accent">
                   {t(project.status, lang)}
                 </span>
               </div>
@@ -296,7 +296,7 @@ function CaseDrawer({
               />
 
               <div className="mt-6 border-t border-rule pt-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                   {t(ui.deliverables, lang)}
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -316,10 +316,13 @@ function CaseDrawer({
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-5 text-sm font-semibold text-surface transition-colors hover:bg-accent-hover"
+                  className="group mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] bg-accent px-[18px] text-sm font-semibold text-surface transition-all duration-150 hover:bg-accent-hover hover:shadow-[0_6px_16px_rgba(0,122,77,0.18)] active:scale-[0.98]"
                 >
                   {t(ui.openLive, lang)}
-                  <ArrowUpRight className="size-4" strokeWidth={1.6} />
+                  <ArrowUpRight
+                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                    strokeWidth={1.6}
+                  />
                 </a>
               ) : null}
             </div>
@@ -333,7 +336,7 @@ function CaseDrawer({
 function DrawerBlock({ label, body }: { label: string; body: string }) {
   return (
     <div className="mt-6 border-t border-rule pt-5">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+      <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
       </p>
       <p className="mt-2 text-sm leading-7 text-ink">{body}</p>
