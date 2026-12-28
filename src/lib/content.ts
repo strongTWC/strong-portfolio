@@ -3,6 +3,17 @@ import type { Localized, Project } from "./types";
 export const EMAIL = "tawatchai.jar@hotmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/tawatchaij";
 
+export const siteMeta = {
+  title: {
+    en: "Tong Tawatchai · Luxury Retail, Retail Training & L&D",
+    th: "ตอง ธวัชชัย · ค้าปลีกลักชัวรี การฝึกอบรมหน้างาน และ L&D",
+  },
+  description: {
+    en: "Bilingual portfolio of Tong Tawatchai — luxury retail, retail training, and learning & development.",
+    th: "พอร์ตโฟลิโอสองภาษาของตอง ธวัชชัย — ค้าปลีกลักชัวรี การฝึกอบรมหน้างาน และการเรียนรู้และพัฒนา",
+  },
+} satisfies Record<string, Localized>;
+
 export const ui = {
   skip: { en: "Skip to content", th: "ข้ามไปยังเนื้อหา" },
   navWork: { en: "Work", th: "ผลงาน" },

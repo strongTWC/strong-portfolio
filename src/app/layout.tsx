@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Anuphan, Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
 import "./globals.css";
@@ -23,12 +22,6 @@ const anuphan = Anuphan({
   variable: "--font-anuphan",
   display: "swap",
 });
-
-export const metadata: Metadata = {
-  title: "Tong Tawatchai · Luxury Retail, Retail Training & L&D",
-  description:
-    "Bilingual portfolio of Tong Tawatchai — luxury retail, retail training, and learning & development.",
-};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
