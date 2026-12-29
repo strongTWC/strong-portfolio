@@ -51,7 +51,7 @@ Buttons, the language switch, filter tabs, and project cards use a subtle `4–6
 
 Three studio photographs form the portrait system.
 
-- Hero: `public/images/tong-hero-cutout.webp`. The black-tee close-up is segmented with `rembg` (`birefnet-portrait`), edge-refined, and rendered as a high-contrast monochrome cutout over the solid emerald circle `#007A4D`. The cutout sits flush on the hero’s bottom hairline, with the crown gently breaking the circle. Shoulder edges stay sharp; the black tee is not faded into the paper.
+- Hero: `public/images/tong-hero-color-cutout.webp`. The black-tee close-up is segmented with `rembg` (`birefnet-portrait`), edge-refined, and kept in natural colour as a cutout over the solid emerald circle `#007A4D`. The cutout sits flush on the hero’s bottom hairline, with the crown gently breaking the circle. Shoulder edges stay sharp; the black tee is not faded into the paper.
 - Experience: `public/images/tong-fullbody-cutout.webp`. The full-length black-tee portrait is cut out the same way, stays beside Experience and Education while that section is read, and grounds on the section’s bottom hairline.
 - Connect: `public/images/tong-connect.webp`. The white-shirt portrait stays in natural warm colour inside a 4:5 hairline frame beside the public email and LinkedIn.
 
