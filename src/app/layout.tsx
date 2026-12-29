@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anuphan, Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
+import { Barlow_Condensed, K2D, Plus_Jakarta_Sans } from "next/font/google";
 import { LanguageProvider } from "@/lib/language";
 import "./globals.css";
 
@@ -17,10 +17,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const anuphan = Anuphan({
-  subsets: ["thai", "latin"],
+const k2d = K2D({
+  subsets: ["thai"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-anuphan",
+  variable: "--font-k2d",
   display: "swap",
 });
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${barlow.variable} ${jakarta.variable} ${anuphan.variable} h-full antialiased`}
+      className={`${barlow.variable} ${jakarta.variable} ${k2d.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-canvas text-ink">
         <LanguageProvider>{children}</LanguageProvider>
