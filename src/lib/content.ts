@@ -32,6 +32,7 @@ export const ui = {
   location: { en: "Bangkok, Thailand", th: "กรุงเทพมหานคร" },
   viewWork: { en: "View Selected Work", th: "ดูผลงานที่คัดสรร" },
   letsConnect: { en: "Let's Connect", th: "ติดต่อ" },
+  hrSummary: { en: "HR Summary (Thai)", th: "สรุปสำหรับ HR" },
   portraitAlt: {
     en: "Portrait of Tong Tawatchai",
     th: "ภาพบุคคลของตอง ธวัชชัย",
