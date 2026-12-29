@@ -35,7 +35,7 @@ export function Experience() {
 
         <div className="mt-8 flex justify-center lg:hidden">
           <Image
-            src="/images/tong-fullbody-cutout.webp"
+            src="/images/tong-fullbody-color-cutout.webp"
             alt={t(ui.fullbodyAlt, lang)}
             width={424}
             height={1429}
@@ -150,7 +150,7 @@ export function Experience() {
           <div className="relative hidden lg:block">
             <div className="sticky top-[4.75rem] flex h-[calc(100svh-4.75rem)] items-end justify-center">
               <Image
-                src="/images/tong-fullbody-cutout.webp"
+                src="/images/tong-fullbody-color-cutout.webp"
                 alt={t(ui.fullbodyAlt, lang)}
                 width={424}
                 height={1429}
