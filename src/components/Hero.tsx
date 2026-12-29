@@ -1,12 +1,11 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { MotionConfig, motion } from "framer-motion";
 import Image from "next/image";
 import { ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const thaiCompounds = /(งานค้าปลีกลักชัวรี|ค้าปลีกลักชัวรี|ลักชัวรี)/g;
 
@@ -27,104 +26,100 @@ function HeroCopy({ text, lang }: { text: string; lang: "en" | "th" }) {
 
 export function Hero() {
   const { lang } = useLanguage();
-  const reduced = usePrefersReducedMotion();
 
-  const item = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 22 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
+  // Server and client must render the same motion props, or SSR's opacity:0 sticks.
+  // MotionConfig handles reduced motion instead (no movement, fade only).
+  const item = (delay: number) => ({
+    initial: { opacity: 0, y: 22 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
-    <section
-      id="top"
-      className="relative isolate overflow-hidden border-b border-rule"
-    >
-      <div className="mx-auto grid w-full max-w-[1280px] items-end lg:min-h-[calc(100svh-6.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <div className="relative z-10 min-w-0 px-5 pb-10 pt-10 sm:px-8 lg:self-center lg:pb-16 lg:pt-8">
-          <motion.p
-            className="text-sm font-medium tracking-[0.04em] text-accent"
-            {...item(0.05)}
-          >
-            <HeroCopy text={t(ui.eyebrow, lang)} lang={lang} />
-          </motion.p>
-
-          <motion.h1
-            className="display-latin mt-5 text-[clamp(4.4rem,14vw,9.4rem)] text-ink"
-            {...item(0.12)}
-          >
-            Tong
-            <br />
-            Tawatchai
-          </motion.h1>
-
-          <motion.p
-            className="mt-5 max-w-xl text-base font-medium leading-7 text-ink sm:text-lg sm:leading-8"
-            {...item(0.22)}
-          >
-            <HeroCopy text={t(ui.positioning, lang)} lang={lang} />
-          </motion.p>
-
-          <motion.div className="mt-5 h-px w-16 bg-accent" {...item(0.28)} />
-
-          <motion.p className="mt-5 text-sm text-muted" {...item(0.32)}>
-            {t(ui.location, lang)}
-          </motion.p>
-
-          <motion.div
-            className="mt-8 flex flex-wrap items-center gap-4"
-            {...item(0.4)}
-          >
-            <a
-              href="#work"
-              className="group inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-accent px-[18px] text-sm font-semibold text-surface transition-all duration-150 hover:bg-accent-hover hover:shadow-[0_6px_16px_rgba(0,122,77,0.18)] active:scale-[0.98]"
+    <MotionConfig reducedMotion="user">
+      <section
+        id="top"
+        className="relative isolate overflow-hidden border-b border-rule"
+      >
+        <div className="mx-auto grid w-full max-w-[1280px] items-end lg:min-h-[calc(100svh-6.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+          <div className="relative z-10 min-w-0 px-5 pb-10 pt-10 sm:px-8 lg:self-center lg:pb-16 lg:pt-8">
+            <motion.p
+              className="text-sm font-medium tracking-[0.04em] text-accent"
+              {...item(0.05)}
             >
-              {t(ui.viewWork, lang)}
-              <ArrowRight
-                className="size-4 transition-transform duration-150 group-hover:translate-x-1"
-                strokeWidth={1.6}
-              />
-            </a>
-            <a
-              href="#connect"
-              className="inline-flex min-h-12 items-center text-sm font-semibold text-ink underline decoration-rule underline-offset-8 transition-colors hover:text-accent"
-            >
-              {t(ui.letsConnect, lang)}
-            </a>
-          </motion.div>
-        </div>
+              <HeroCopy text={t(ui.eyebrow, lang)} lang={lang} />
+            </motion.p>
 
-        <div className="relative flex h-[min(132vw,640px)] w-full items-end justify-center self-end lg:h-[min(84svh,780px)]">
-          <motion.div
-            aria-hidden="true"
-            className="absolute bottom-[12%] left-1/2 aspect-square w-[min(86vw,470px)] -translate-x-1/2 rounded-full bg-accent lg:bottom-[10%] lg:w-[min(96%,600px,calc(100svh-15.5rem))]"
-            animate={reduced ? undefined : { scale: [1, 1.025, 1] }}
-            transition={
-              reduced
-                ? undefined
-                : { duration: 8, repeat: Infinity, ease: "easeInOut" }
-            }
-          />
-          <motion.div
-            className="relative z-10 flex h-full w-full items-end justify-center"
-            initial={reduced ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Image
-              src="/images/tong-hero-cutout.webp"
-              alt={t(ui.portraitAlt, lang)}
-              width={1024}
-              height={1504}
-              priority
-              className="h-full w-auto max-w-none object-contain object-bottom"
+            <motion.h1
+              className="display-latin mt-5 text-[clamp(4.4rem,14vw,9.4rem)] text-ink"
+              {...item(0.12)}
+            >
+              Tong
+              <br />
+              Tawatchai
+            </motion.h1>
+
+            <motion.p
+              className="mt-5 max-w-xl text-base font-medium leading-7 text-ink sm:text-lg sm:leading-8"
+              {...item(0.22)}
+            >
+              <HeroCopy text={t(ui.positioning, lang)} lang={lang} />
+            </motion.p>
+
+            <motion.div className="mt-5 h-px w-16 bg-accent" {...item(0.28)} />
+
+            <motion.p className="mt-5 text-sm text-muted" {...item(0.32)}>
+              {t(ui.location, lang)}
+            </motion.p>
+
+            <motion.div
+              className="mt-8 flex flex-wrap items-center gap-4"
+              {...item(0.4)}
+            >
+              <a
+                href="#work"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-accent px-[18px] text-sm font-semibold text-surface transition-all duration-150 hover:bg-accent-hover hover:shadow-[0_6px_16px_rgba(0,122,77,0.18)] active:scale-[0.98]"
+              >
+                {t(ui.viewWork, lang)}
+                <ArrowRight
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                  strokeWidth={1.6}
+                />
+              </a>
+              <a
+                href="#connect"
+                className="inline-flex min-h-12 items-center text-sm font-semibold text-ink underline decoration-rule underline-offset-8 transition-colors hover:text-accent"
+              >
+                {t(ui.letsConnect, lang)}
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="relative flex h-[min(132vw,640px)] w-full items-end justify-center self-end lg:h-[min(84svh,780px)]">
+            <motion.div
+              aria-hidden="true"
+              className="absolute bottom-[12%] left-1/2 aspect-square w-[min(86vw,470px)] -translate-x-1/2 rounded-full bg-accent lg:bottom-[10%] lg:w-[min(96%,600px,calc(100svh-15.5rem))]"
+              animate={{ scale: [1, 1.025, 1] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
             />
-          </motion.div>
+            <motion.div
+              className="relative z-10 flex h-full w-full items-end justify-center"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src="/images/tong-hero-cutout.webp"
+                alt={t(ui.portraitAlt, lang)}
+                width={1024}
+                height={1504}
+                priority
+                className="h-full w-auto max-w-none object-contain object-bottom"
+              />
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }
