@@ -205,8 +205,8 @@ function CaseDrawer({
     if (!project) return;
     lastFocus.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -229,7 +229,7 @@ function CaseDrawer({
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      document.documentElement.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
       lastFocus.current?.focus();
     };
