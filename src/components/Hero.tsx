@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { MotionConfig, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { siteMeta, ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
@@ -89,6 +90,12 @@ export function Hero() {
                   strokeWidth={1.6}
                 />
               </a>
+              <Link
+                href="/hr"
+                className="inline-flex min-h-11 items-center rounded-[6px] border border-accent px-[18px] text-sm font-semibold text-accent transition-all duration-150 hover:bg-accent-soft active:scale-[0.98]"
+              >
+                {t(ui.hrSummary, lang)}
+              </Link>
               <a
                 href="#connect"
                 className="inline-flex min-h-12 items-center text-sm font-semibold text-ink underline decoration-rule underline-offset-8 transition-colors hover:text-accent"
