@@ -115,7 +115,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="/images/tong-hero-cutout.webp"
+              src="/images/tong-hero-color-cutout.webp"
               alt={t(ui.portraitAlt, lang)}
               width={1024}
               height={1504}
