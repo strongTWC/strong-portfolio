@@ -55,6 +55,8 @@ Three studio photographs form the portrait system.
 - Experience: `public/images/tong-fullbody-cutout.webp`. The full-length black-tee portrait is cut out the same way, stays beside Experience and Education while that section is read, and grounds on the section’s bottom hairline.
 - Connect: `public/images/tong-connect.webp`. The white-shirt portrait stays in natural warm colour inside a 4:5 hairline frame beside the public email and LinkedIn.
 
+The `/hr` page keeps the photographs in natural colour: `tong-hero-color-cutout.webp` over the emerald circle, and `tong-seated.webp`, `tong-side.webp` and `tong-full.webp` uncropped and unfiltered.
+
 ## Motion
 
 Staggered hero reveal, a slow breath on the emerald circle, hairline hover on project cards, button press scale, and drawer transitions. All motion yields to `prefers-reduced-motion`.
