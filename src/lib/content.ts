@@ -11,6 +11,7 @@ export const ui = {
   navConnect: { en: "Connect", th: "ติดต่อ" },
   menu: { en: "Menu", th: "เมนู" },
   closeMenu: { en: "Close menu", th: "ปิดเมนู" },
+  backToTop: { en: "Top", th: "บนสุด" },
   language: { en: "Language", th: "ภาษา" },
   eyebrow: { en: "Luxury Retail · L&D", th: "ค้าปลีกลักชัวรี · การเรียนรู้และพัฒนา" },
   positioning: {
@@ -27,10 +28,6 @@ export const ui = {
   fullbodyAlt: {
     en: "Full-length studio portrait of Tong Tawatchai",
     th: "ภาพเต็มตัวในสตูดิโอของตอง ธวัชชัย",
-  },
-  connectPortraitAlt: {
-    en: "Tong Tawatchai in a white shirt",
-    th: "ตอง ธวัชชัยในเสื้อเชิ้ตสีขาว",
   },
   snapshotTitle: { en: "Verified snapshot", th: "ข้อมูลที่ยืนยันแล้ว" },
   selectedProjects: { en: "Selected projects", th: "ผลงานที่คัดสรร" },

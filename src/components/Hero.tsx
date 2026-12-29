@@ -97,7 +97,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="relative flex h-[min(132vw,640px)] w-full items-end justify-center self-end lg:h-[min(84svh,780px)]">
+        <div className="relative flex w-full sm:h-[min(132vw,640px)] items-end justify-center self-end lg:h-[min(84svh,780px)]">
           <motion.div
             aria-hidden="true"
             className="absolute bottom-[12%] left-1/2 aspect-square w-[min(86vw,470px)] -translate-x-1/2 rounded-full bg-accent lg:bottom-[10%] lg:w-[min(96%,600px,calc(100svh-15.5rem))]"
@@ -120,7 +120,7 @@ export function Hero() {
               width={1024}
               height={1504}
               priority
-              className="h-full w-auto max-w-none object-contain object-bottom"
+              className="h-auto w-full max-w-none object-contain object-bottom sm:h-full sm:w-auto"
             />
           </motion.div>
         </div>

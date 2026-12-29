@@ -4,6 +4,7 @@ import { Experience } from "@/components/Experience";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Snapshot } from "@/components/Snapshot";
+import { TopButton } from "@/components/TopButton";
 import { Work } from "@/components/Work";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Experience />
       </main>
       <Connect />
+      <TopButton />
     </>
   );
 }
