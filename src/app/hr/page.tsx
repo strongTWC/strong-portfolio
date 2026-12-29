@@ -269,6 +269,9 @@ export default function HrPage() {
                 "บอกให้ชัดว่าอะไรวัดได้ อะไรยังไม่ได้วัด",
               ]}
             />
+            <div className="mt-6 lg:max-w-xs">
+              <Action href="/?lang=th#archive">ดูผลงานทั้งหมด</Action>
+            </div>
           </div>
           <Image
             src="/images/tong-full.webp"
