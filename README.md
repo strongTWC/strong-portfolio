@@ -32,6 +32,11 @@ npm run lint
 
 Use the `EN | TH` control in the header. The choice is stored in `localStorage`. Thai can also be opened with `?lang=th`.
 
+## Pages
+
+- `/` bilingual portfolio
+- `/hr` Thai one-page summary for recruiters: contact first, then the skincare case study in expandable steps
+
 ## Content
 
 Profile facts, project archive, and contact details follow the approved portfolio brief. See `DESIGN.md` for visual tokens and content rules.
