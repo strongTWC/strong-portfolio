@@ -9,7 +9,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { siteMeta } from "./content";
 import type { Lang } from "./types";
 
 const STORAGE_KEY = "tong-portfolio-lang";
@@ -91,11 +90,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({ lang, setLang }), [lang, setLang]);
 
   return (
-    <LanguageContext.Provider value={value}>
-      <title>{siteMeta.title[lang]}</title>
-      <meta name="description" content={siteMeta.description[lang]} />
-      {children}
-    </LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
   );
 }
 

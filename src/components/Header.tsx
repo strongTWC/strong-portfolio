@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
@@ -16,13 +16,6 @@ const links = [
 export function Header() {
   const { lang, setLang } = useLanguage();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-canvas">

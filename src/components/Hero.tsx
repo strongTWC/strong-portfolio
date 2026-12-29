@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { MotionConfig, motion } from "framer-motion";
 import Image from "next/image";
-import { ui } from "@/lib/content";
+import { siteMeta, ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
 
@@ -37,6 +37,9 @@ export function Hero() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {/* Here, not in the provider: /hr has its own metadata. */}
+      <title>{siteMeta.title[lang]}</title>
+      <meta name="description" content={siteMeta.description[lang]} />
       <section
         id="top"
         className="relative isolate overflow-hidden border-b border-rule"
@@ -95,7 +98,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <div className="relative flex h-[min(132vw,640px)] w-full items-end justify-center self-end lg:h-[min(84svh,780px)]">
+          <div className="relative flex w-full sm:h-[min(132vw,640px)] items-end justify-center self-end lg:h-[min(84svh,780px)]">
             <motion.div
               aria-hidden="true"
               className="absolute bottom-[12%] left-1/2 aspect-square w-[min(86vw,470px)] -translate-x-1/2 rounded-full bg-accent lg:bottom-[10%] lg:w-[min(96%,600px,calc(100svh-15.5rem))]"
@@ -109,12 +112,12 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               <Image
-                src="/images/tong-hero-cutout.webp"
+                src="/images/tong-hero-color-cutout.webp"
                 alt={t(ui.portraitAlt, lang)}
                 width={1024}
                 height={1504}
                 priority
-                className="h-full w-auto max-w-none object-contain object-bottom"
+                className="h-auto w-full max-w-none object-contain object-bottom sm:h-full sm:w-auto"
               />
             </motion.div>
           </div>

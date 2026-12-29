@@ -21,8 +21,8 @@ No gradients, neon glow, glass panels, or secondary accent colours.
 
 - Display (Latin wordmark, indices, numerals): `Barlow Condensed` 700/800
 - Body and UI (English): `Plus Jakarta Sans` 400/500/600/700
-- Thai: `Anuphan` 400/500/600/700
-- Mixed stack: English stays in Plus Jakarta Sans; Thai glyphs fall through to Anuphan
+- Thai: `K2D` 400/500/600/700
+- Mixed stack: English stays in Plus Jakarta Sans; Thai glyphs fall through to K2D
 - Thai body line-height: `1.7`
 - Thai headings line-height: `1.35` minimum
 - Dates and project numbers: `tabular-nums`
@@ -30,7 +30,7 @@ No gradients, neon glow, glass panels, or secondary accent colours.
 - Body: `text-wrap: pretty`
 - Uppercase is reserved for condensed Latin poster display and small index labels
 
-When the document language is Thai, section titles switch to Anuphan so vowels and tone marks are not clipped. Thai eyebrow and section labels drop wide tracking and use `letter-spacing: 0.01em` with no uppercase transform. The hero wordmark `TONG TAWATCHAI` stays in Barlow Condensed.
+When the document language is Thai, section titles switch to K2D so vowels and tone marks are not clipped. Thai eyebrow and section labels drop wide tracking and use `letter-spacing: 0.01em` with no uppercase transform. The hero wordmark `TONG TAWATCHAI` stays in Barlow Condensed.
 
 ## Controls
 
@@ -51,9 +51,11 @@ Buttons, the language switch, filter tabs, and project cards use a subtle `4–6
 
 Three studio photographs form the portrait system.
 
-- Hero: `public/images/tong-hero-cutout.webp`. The black-tee close-up is segmented with `rembg` (`birefnet-portrait`), edge-refined, and rendered as a high-contrast monochrome cutout over the solid emerald circle `#007A4D`. The cutout sits flush on the hero’s bottom hairline, with the crown gently breaking the circle. Shoulder edges stay sharp; the black tee is not faded into the paper.
+- Hero: `public/images/tong-hero-color-cutout.webp`. The black-tee close-up is segmented with `rembg` (`birefnet-portrait`), edge-refined, and kept in natural colour as a cutout over the solid emerald circle `#007A4D`. Below 640px it spans the full screen width so the shoulders run off both edges. The cutout sits flush on the hero’s bottom hairline, with the crown gently breaking the circle. Shoulder edges stay sharp; the black tee is not faded into the paper.
 - Experience: `public/images/tong-fullbody-cutout.webp`. The full-length black-tee portrait is cut out the same way, stays beside Experience and Education while that section is read, and grounds on the section’s bottom hairline.
-- Connect: `public/images/tong-connect.webp`. The white-shirt portrait stays in natural warm colour inside a 4:5 hairline frame beside the public email and LinkedIn.
+- Connect: no portrait.
+
+The `/hr` page keeps the photographs in natural colour: `tong-hero-color-cutout.webp` over the emerald circle, and `tong-seated.webp`, `tong-side.webp` and `tong-full.webp` uncropped and unfiltered.
 
 ## Motion
 
