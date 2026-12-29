@@ -165,7 +165,7 @@ function ProjectCard({
     >
       <div className="flex flex-col items-start gap-3">
         <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
-        <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-[11px] font-semibold leading-5 text-accent">
+        <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
           {t(project.status, lang)}
         </span>
       </div>
@@ -278,7 +278,7 @@ function CaseDrawer({
                 <span className="rounded-[4px] border border-rule px-2 py-1 text-xs font-semibold text-muted">
                   {categoryLabel(project.category, lang)}
                 </span>
-                <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold text-accent">
+                <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold text-accent-hover">
                   {t(project.status, lang)}
                 </span>
               </div>
