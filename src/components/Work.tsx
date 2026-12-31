@@ -164,7 +164,7 @@ export function Work() {
                   event.currentTarget.scrollIntoView({ block: "center", behavior: "instant" });
                 }
               }}
-              className="mt-4 min-h-11 w-full rounded-[6px] border border-accent text-sm font-semibold text-accent active:scale-[0.99] md:hidden"
+              className="btn btn-outline mt-4 w-full md:hidden"
             >
               {t(expanded ? ui.showLess : ui.viewMore, lang)}
             </button>
@@ -192,11 +192,15 @@ function ProjectCard({
     <button
       type="button"
       onClick={onOpen}
-      className={`group flex h-full min-h-[220px] w-full flex-col rounded-[6px] border border-rule bg-canvas p-5 text-left transition-all duration-150 hover:border-accent hover:shadow-[0_6px_18px_rgba(20,20,20,0.06)] active:scale-[0.99] ${
-        featured ? "min-h-[280px]" : ""
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule p-5 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] ${
+        featured ? "min-h-[280px] bg-surface" : "min-h-[220px] bg-canvas"
       }`}
     >
-      <div className="flex flex-col items-start gap-3">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+      />
+      <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
         <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
           {t(project.status, lang)}
@@ -210,13 +214,17 @@ function ProjectCard({
       <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
         {t(project.summary, lang)}
       </p>
-      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent">
-        {project.href ? t(ui.liveDemo, lang) : t(ui.openCase, lang)}
-        {project.href ? (
-          <ArrowUpRight className="size-4" strokeWidth={1.6} />
-        ) : (
-          <ArrowRight className="size-4" strokeWidth={1.6} />
-        )}
+      <span className="mt-auto block w-full pt-5">
+        <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
+          {project.href ? t(ui.liveDemo, lang) : t(ui.openCase, lang)}
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-surface">
+            {project.href ? (
+              <ArrowUpRight className="size-4" strokeWidth={1.6} />
+            ) : (
+              <ArrowRight className="size-4" strokeWidth={1.6} />
+            )}
+          </span>
+        </span>
       </span>
     </button>
   );
@@ -349,7 +357,7 @@ function CaseDrawer({
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-8 inline-flex min-h-11 items-center justify-center gap-2 rounded-[6px] bg-accent px-[18px] text-sm font-semibold text-surface transition-all duration-150 hover:bg-accent-hover hover:shadow-[0_6px_16px_rgba(0,122,77,0.18)] active:scale-[0.98]"
+                  className="btn btn-primary group mt-8"
                 >
                   {t(ui.openLive, lang)}
                   <ArrowUpRight

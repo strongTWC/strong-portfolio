@@ -78,7 +78,7 @@ export function Connect() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-rule px-3 text-sm font-semibold text-ink transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent-hover active:scale-[0.98]"
+                    className="btn btn-quiet"
                   >
                     {copied ? (
                       <Check className="size-4" strokeWidth={1.6} />
@@ -127,7 +127,7 @@ export function Connect() {
 
             <a
               href={`mailto:${EMAIL}`}
-              className="group mt-2 flex min-h-[180px] flex-col justify-between rounded-[6px] border border-ink/80 p-5 transition-all duration-150 hover:border-accent hover:bg-accent-soft/40 active:scale-[0.99]"
+              className="group mt-2 flex min-h-[180px] flex-col justify-between gap-6 rounded-[6px] bg-accent p-6 text-surface transition-all duration-200 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-[0_14px_30px_rgba(0,122,77,0.25)] active:translate-y-0 active:scale-[0.99]"
             >
               <p className="display text-[2.4rem] leading-[0.9]">
                 {t(ui.ctaCard, lang)}

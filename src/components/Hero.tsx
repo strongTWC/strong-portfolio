@@ -77,12 +77,12 @@ export function Hero() {
             </motion.p>
 
             <motion.div
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-3"
               {...item(0.4)}
             >
               <a
                 href="#work"
-                className="group inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-accent px-[18px] text-sm font-semibold text-surface transition-all duration-150 hover:bg-accent-hover hover:shadow-[0_6px_16px_rgba(0,122,77,0.18)] active:scale-[0.98]"
+                className="btn btn-primary group w-full sm:w-auto"
               >
                 {t(ui.viewWork, lang)}
                 <ArrowRight
@@ -92,13 +92,13 @@ export function Hero() {
               </a>
               <Link
                 href="/hr"
-                className="inline-flex min-h-11 items-center rounded-[6px] border border-accent px-[18px] text-sm font-semibold text-accent transition-all duration-150 hover:bg-accent-soft hover:text-accent-hover active:scale-[0.98]"
+                className="btn btn-outline flex-1 sm:flex-none"
               >
                 {t(ui.hrSummary, lang)}
               </Link>
               <a
                 href="#connect"
-                className="inline-flex min-h-12 items-center text-sm font-semibold text-ink underline decoration-rule underline-offset-8 transition-colors hover:text-accent"
+                className="btn btn-quiet flex-1 sm:flex-none"
               >
                 {t(ui.letsConnect, lang)}
               </a>

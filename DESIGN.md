@@ -34,7 +34,7 @@ When the document language is Thai, section titles switch to K2D so vowels and t
 
 ## Controls
 
-Buttons, the language switch, filter tabs, and project cards use a subtle `4–6px` radius. Primary actions are `6px` with a short hover lift; chips and status badges are `4px`. Focus stays on the emerald `2px` outline.
+Buttons, the language switch, filter tabs, and project cards use a subtle `4–6px` radius. Primary actions are `6px` with a short hover lift; chips and status badges are `4px`. Buttons share `.btn` with `.btn-primary`, `.btn-outline` or `.btn-quiet`; capability chips use `.chip`. Focus stays on the emerald `2px` outline.
 
 ## Spacing and layout
 
