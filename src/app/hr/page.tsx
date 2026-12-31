@@ -148,7 +148,7 @@ export default function HrPage() {
           </div>
         </section>
 
-        <section className="border-t border-rule py-10 lg:py-16">
+        <section id="case" className="border-t border-rule py-10 lg:py-16">
           <h2 className="text-2xl leading-snug font-bold lg:text-3xl">
             ดูวิธีคิดของผม
           </h2>

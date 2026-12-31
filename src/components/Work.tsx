@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
@@ -400,6 +401,16 @@ function CaseDrawer({
                   ))}
                 </ul>
               </div>
+
+              {project.casePage ? (
+                <Link href={project.casePage} className="btn btn-primary group mt-8">
+                  {t(ui.fullCase, lang)}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                    strokeWidth={1.6}
+                  />
+                </Link>
+              ) : null}
 
               {project.href ? (
                 <a
