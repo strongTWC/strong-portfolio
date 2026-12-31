@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   featuredProjects,
   projects,
@@ -32,6 +33,8 @@ export function Work() {
   const { lang } = useLanguage();
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
+  // Phones show 3 archive cards until "View more"; CSS only, so SSR matches.
+  const [expanded, setExpanded] = useState(false);
 
   const visible = useMemo(
     () =>
@@ -114,7 +117,10 @@ export function Work() {
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => setFilter(item.id)}
+                  onClick={() => {
+                    setFilter(item.id);
+                    setExpanded(false);
+                  }}
                   className={`min-h-11 rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
                     selected
                       ? "border-accent bg-accent font-semibold text-surface"
@@ -127,7 +133,12 @@ export function Work() {
             })}
           </div>
 
-          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div
+            id="archive-list"
+            className={`mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${
+              expanded ? "" : "max-md:[&>*:nth-child(n+4)]:hidden"
+            }`}
+          >
             {visible.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -136,6 +147,23 @@ export function Work() {
               />
             ))}
           </div>
+          {visible.length > 3 ? (
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls="archive-list"
+              onClick={(event) => {
+                // Render first, so the scroll below measures the shorter page.
+                flushSync(() => setExpanded(!expanded));
+                if (expanded) {
+                  event.currentTarget.scrollIntoView({ block: "center", behavior: "instant" });
+                }
+              }}
+              className="mt-4 min-h-11 w-full rounded-[6px] border border-accent text-sm font-semibold text-accent active:scale-[0.99] md:hidden"
+            >
+              {t(expanded ? ui.showLess : ui.viewMore, lang)}
+            </button>
+          ) : null}
         </div>
       </section>
 
