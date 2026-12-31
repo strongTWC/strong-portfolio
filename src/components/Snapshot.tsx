@@ -21,7 +21,7 @@ export function Snapshot() {
         </Reveal>
         <div className="mt-8 grid gap-px bg-rule sm:grid-cols-2 xl:grid-cols-4">
           {snapshot.map((item, index) => (
-            <Reveal key={item.value} delay={index * 0.05} className="h-full bg-canvas">
+            <Reveal key={item.label.en} delay={index * 0.05} className="h-full bg-canvas">
               <article className="flex h-full min-h-[168px] flex-col justify-between bg-canvas px-0 py-6 sm:px-6">
                 <p
                   className={`display-latin tabular whitespace-nowrap text-ink ${

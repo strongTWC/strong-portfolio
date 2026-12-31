@@ -124,7 +124,7 @@ export const snapshot = [
     note: { en: "Portfolio archive", th: "คลังพอร์ตโฟลิโอ" },
   },
   {
-    value: "6",
+    value: "3",
     label: {
       en: "Live interactive web apps built independently",
       th: "เว็บแอปแบบโต้ตอบที่สร้างขึ้นด้วยตนเอง",
@@ -338,7 +338,7 @@ const demo: Localized = {
 const completed: Localized = { en: "Completed", th: "เสร็จสมบูรณ์" };
 const live: Localized = { en: "Live external demo", th: "เดโมภายนอกที่เปิดใช้งาน" };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "luxury-service-protocol",
     index: "01",
@@ -680,6 +680,7 @@ export const projects: Project[] = [
   },
   {
     slug: "folio-cv-studio",
+    hidden: true, // not L&D work
     index: "12",
     featured: false,
     category: "app",
@@ -705,6 +706,7 @@ export const projects: Project[] = [
   },
   {
     slug: "paperkit-pdf",
+    hidden: true, // not L&D work
     index: "13",
     featured: false,
     category: "app",
@@ -730,7 +732,7 @@ export const projects: Project[] = [
   },
   {
     slug: "konvy-ba-studio",
-    index: "14",
+    index: "12",
     featured: false,
     category: "app",
     title: {
@@ -758,7 +760,7 @@ export const projects: Project[] = [
   },
   {
     slug: "beautrium-interview-studio",
-    index: "15",
+    index: "13",
     featured: false,
     category: "app",
     title: {
@@ -786,7 +788,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mizumi-sunscreen-floor-lab",
-    index: "16",
+    index: "14",
     featured: false,
     category: "app",
     title: {
@@ -814,6 +816,7 @@ export const projects: Project[] = [
   },
   {
     slug: "toolkit-liquid-glass",
+    hidden: true, // not L&D work
     index: "17",
     featured: false,
     category: "app",
@@ -841,5 +844,7 @@ export const projects: Project[] = [
     href: "https://toolkit-liquid-glass-demo.rainycoin8193.chatgpt.site",
   },
 ];
+
+export const projects = allProjects.filter((project) => !project.hidden);
 
 export const featuredProjects = projects.filter((project) => project.featured);
