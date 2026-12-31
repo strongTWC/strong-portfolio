@@ -37,3 +37,14 @@ test("Thai text is in Thai", () => {
   const thai = entries.filter(([, { th }]) => THAI.test(th as string)).length;
   assert.ok(thai / entries.length > 0.8, `only ${thai} of ${entries.length} Thai entries contain Thai`);
 });
+
+test("project numbers and snapshot counts match the visible projects", () => {
+  const { projects, snapshot } = content;
+  assert.deepEqual(
+    projects.map((project) => project.index),
+    projects.map((_, i) => String(i + 1).padStart(2, "0")),
+  );
+  const apps = projects.filter((project) => project.category === "app").length;
+  assert.equal(snapshot[1].value, String(projects.length - apps));
+  assert.equal(snapshot[2].value, String(apps));
+});

@@ -58,7 +58,6 @@ export const ui = {
   filterInitiatives: { en: "Completed Initiatives", th: "โครงการที่เสร็จแล้ว" },
   filterApps: { en: "Interactive Apps", th: "แอปแบบโต้ตอบ" },
   openCase: { en: "Open case study", th: "เปิดกรณีศึกษา" },
-  liveDemo: { en: "Live demo", th: "เดโมออนไลน์" },
   viewMore: { en: "View more", th: "ดูเพิ่มเติม" },
   showLess: { en: "Show less", th: "แสดงน้อยลง" },
   close: { en: "Close", th: "ปิด" },
