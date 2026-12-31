@@ -142,7 +142,7 @@ export function Work() {
               return (
                 <div
                   key={group.id}
-                  className={!expanded && filter === "all" && groupIndex > 1 ? "max-md:hidden" : ""}
+                  className={!expanded && filter === "all" && groupIndex > 2 ? "max-md:hidden" : ""}
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-3">
                     <h3 className="text-lg font-semibold text-ink">{t(ui[group.key], lang)}</h3>
