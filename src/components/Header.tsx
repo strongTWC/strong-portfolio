@@ -25,7 +25,7 @@ export function Header() {
       <div className="mx-auto flex min-h-[72px] w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#top"
-          className="display-latin shrink-0 text-[1.7rem] tracking-[-0.04em] text-ink"
+          className="display-latin inline-flex min-h-11 shrink-0 items-center text-[1.7rem] tracking-[-0.04em] text-ink"
           aria-label="Tong Tawatchai"
         >
           T / T

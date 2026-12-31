@@ -34,7 +34,7 @@ export function Work() {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   // Phones show 3 archive cards until "View more"; CSS only, so SSR matches.
-  // "All" then shows only the first group: completed work.
+  // "All" then hides only the last group: interactive apps.
   const [expanded, setExpanded] = useState(false);
 
   const visible = useMemo(
@@ -107,7 +107,7 @@ export function Work() {
 
           <div
             className="mt-8 flex flex-wrap gap-2"
-            role="tablist"
+            role="group"
             aria-label={t(ui.archiveTitle, lang)}
           >
             {filters.map((item) => {
@@ -116,8 +116,7 @@ export function Work() {
                 <button
                   key={item.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   onClick={() => {
                     setFilter(item.id);
                     setExpanded(false);
@@ -142,7 +141,7 @@ export function Work() {
               return (
                 <div
                   key={group.id}
-                  className={!expanded && filter === "all" && groupIndex > 1 ? "max-md:hidden" : ""}
+                  className={!expanded && filter === "all" && groupIndex > 2 ? "max-md:hidden" : ""}
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-3">
                     <h3 className="text-lg font-semibold text-ink">{t(ui[group.key], lang)}</h3>
@@ -255,13 +254,9 @@ function ProjectCard({
       )}
       <span className="mt-auto block w-full pt-5">
         <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
-          {project.href ? t(ui.liveDemo, lang) : t(ui.openCase, lang)}
+          {t(ui.openCase, lang)}
           <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-surface">
-            {project.href ? (
-              <ArrowUpRight className="size-4" strokeWidth={1.6} />
-            ) : (
-              <ArrowRight className="size-4" strokeWidth={1.6} />
-            )}
+            <ArrowRight className="size-4" strokeWidth={1.6} />
           </span>
         </span>
       </span>
