@@ -91,7 +91,7 @@ export function Hero() {
                 />
               </a>
               <Link
-                href="/hr"
+                href={lang === "th" ? "/hr" : "/hr/en"}
                 className="btn btn-outline flex-1 sm:flex-none"
               >
                 {t(ui.hrSummary, lang)}

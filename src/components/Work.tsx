@@ -403,7 +403,7 @@ function CaseDrawer({
               </div>
 
               {project.casePage ? (
-                <Link href={project.casePage} className="btn btn-primary group mt-8">
+                <Link href={t(project.casePage, lang)} className="btn btn-primary group mt-8">
                   {t(ui.fullCase, lang)}
                   <ArrowRight
                     className="size-4 transition-transform duration-150 group-hover:translate-x-1"

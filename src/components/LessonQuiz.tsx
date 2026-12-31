@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { hr } from "@/lib/content";
+import { t, type Lang } from "@/lib/types";
 
 const options = [
-  { key: "A", text: "รอให้แต่งหน้าเสร็จ แล้วค่อยชวนดูสกินแคร์" },
-  { key: "B", text: "แนะนำ N1 Lotion ไปพร้อมกับขั้นตอนลงรองพื้น" },
-  { key: "C", text: "เริ่มจาก Eye Cream เพราะเป็นตัวที่ขายได้น้อยที่สุด" },
+  { key: "A", text: hr.quizA },
+  { key: "B", text: hr.quizB },
+  { key: "C", text: hr.quizC },
 ];
 
-export function LessonQuiz() {
+export function LessonQuiz({ lang }: { lang: Lang }) {
   const [picked, setPicked] = useState<string | null>(null);
 
   return (
@@ -25,24 +27,16 @@ export function LessonQuiz() {
             <span className="font-display text-2xl font-extrabold text-accent">
               {key}
             </span>
-            {text}
+            {t(text, lang)}
           </button>
         ))}
       </div>
       <div role="status">
         {picked && (
           <div className="mt-2.5 rounded-[6px] border border-accent bg-canvas p-3.5">
-            <p className="font-bold">ในงานจริงผมเลือกข้อ B</p>
-            <p className="mt-2">
-              ทีมไม่มั่นใจขายสกินแคร์ บางคนเริ่มจากตัวราคาแพง
-              พอผิดหวังบ่อยก็ไม่อยากขาย ผมจึงเริ่มจาก N1 Lotion คู่กับรองพื้น
-              เพราะผมมองว่าใช้ง่าย จำจุดขายง่าย ราคาเข้าถึงง่าย
-              และลูกค้าเห็นความต่างได้ตอนลงรองพื้น
-              ให้ทีมมั่นใจจากของง่ายก่อน
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              ข้อ A และ C เป็นตัวเลือกให้คิดตาม ไม่ได้ทดลองเปรียบเทียบจริง
-            </p>
+            <p className="font-bold">{t(hr.quizAnswer, lang)}</p>
+            <p className="mt-2">{t(hr.quizWhy, lang)}</p>
+            <p className="mt-2 text-sm text-muted">{t(hr.quizNote, lang)}</p>
           </div>
         )}
       </div>
