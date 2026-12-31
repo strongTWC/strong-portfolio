@@ -25,11 +25,7 @@ function Action({
   return (
     <a
       href={href}
-      className={`flex min-h-12 items-center justify-center rounded-[6px] border border-accent px-5 text-center font-semibold ${
-        primary
-          ? "bg-accent text-surface hover:bg-accent-hover"
-          : "text-accent hover:bg-accent-soft hover:text-accent-hover"
-      }`}
+      className={`btn text-center text-base ${primary ? "btn-primary" : "btn-outline"}`}
     >
       {children}
     </a>
@@ -69,18 +65,17 @@ function Step({
   children: ReactNode;
 }) {
   return (
-    <details className="group border-t border-rule">
+    <details className="group mb-3 rounded-[6px] border border-rule bg-surface px-4 transition-colors duration-200 open:border-accent hover:border-accent">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2 text-lg font-bold hover:text-accent [&::-webkit-details-marker]:hidden">
         <span className="font-display text-2xl font-extrabold text-accent">
           {index}
         </span>
         <h3 className="flex-1">{title}</h3>
-        <ChevronDown
-          aria-hidden="true"
-          className="size-5 shrink-0 text-accent group-open:rotate-180"
-        />
+        <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent text-accent group-open:bg-accent group-open:text-surface">
+          <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+        </span>
       </summary>
-      <div className="grid gap-6 pt-2 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-10">
+      <div className="grid gap-6 border-t border-rule pt-4 pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-10">
         <div className="min-w-0">{children}</div>
         {photo && (
           <Image

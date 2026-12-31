@@ -20,7 +20,7 @@ export function LessonQuiz() {
             type="button"
             aria-pressed={picked === key}
             onClick={() => setPicked(key)}
-            className="flex min-h-14 items-center gap-3 rounded-[6px] border border-ink/25 bg-surface px-3.5 py-2.5 text-left font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent-soft"
+            className="flex min-h-14 items-center gap-3 rounded-[6px] border border-rule bg-canvas px-3.5 py-2.5 text-left font-medium transition-all duration-150 hover:border-accent active:scale-[0.99] aria-pressed:border-accent aria-pressed:bg-accent-soft"
           >
             <span className="font-display text-2xl font-extrabold text-accent">
               {key}
@@ -31,7 +31,7 @@ export function LessonQuiz() {
       </div>
       <div role="status">
         {picked && (
-          <div className="mt-2.5 rounded-[6px] border border-accent bg-surface p-3.5">
+          <div className="mt-2.5 rounded-[6px] border border-accent bg-canvas p-3.5">
             <p className="font-bold">ในงานจริงผมเลือกข้อ B</p>
             <p className="mt-2">
               ทีมไม่มั่นใจขายสกินแคร์ บางคนเริ่มจากตัวราคาแพง
