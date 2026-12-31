@@ -24,7 +24,7 @@ export type Project = {
   facts?: Localized[];
   deliverables: Localized[];
   href?: string;
-  casePage?: string;
+  casePage?: Localized;
 };
 
 export function t(value: Localized, lang: Lang): string {
