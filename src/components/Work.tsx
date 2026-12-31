@@ -34,6 +34,7 @@ export function Work() {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   // Phones show 3 archive cards until "View more"; CSS only, so SSR matches.
+  // "All" starts at card 04, because 01-03 are the selected projects above.
   const [expanded, setExpanded] = useState(false);
 
   const visible = useMemo(
@@ -136,7 +137,11 @@ export function Work() {
           <div
             id="archive-list"
             className={`mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${
-              expanded ? "" : "max-md:[&>*:nth-child(n+4)]:hidden"
+              expanded
+                ? ""
+                : filter === "all"
+                  ? "max-md:[&>*:nth-child(-n+3)]:hidden max-md:[&>*:nth-child(n+7)]:hidden"
+                  : "max-md:[&>*:nth-child(n+4)]:hidden"
             }`}
           >
             {visible.map((project) => (
