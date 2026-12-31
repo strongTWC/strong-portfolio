@@ -28,7 +28,7 @@ function Action({
       className={`flex min-h-12 items-center justify-center rounded-[6px] border border-accent px-5 text-center font-semibold ${
         primary
           ? "bg-accent text-surface hover:bg-accent-hover"
-          : "text-accent hover:bg-accent-soft"
+          : "text-accent hover:bg-accent-soft hover:text-accent-hover"
       }`}
     >
       {children}

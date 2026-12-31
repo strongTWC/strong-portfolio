@@ -61,7 +61,7 @@ export function Header() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={active}
-                  className={`min-h-[34px] min-w-[42px] rounded-[4px] px-2.5 text-[12.5px] font-bold uppercase transition-all duration-150 active:scale-[0.97] ${
+                  className={`min-h-11 min-w-11 rounded-[4px] px-2.5 text-[12.5px] font-bold uppercase transition-all duration-150 active:scale-[0.97] ${
                     active
                       ? "bg-accent text-surface"
                       : "text-muted hover:text-ink"

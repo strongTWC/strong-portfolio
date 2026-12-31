@@ -78,7 +78,7 @@ export function Connect() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-rule px-3 text-sm font-semibold text-ink transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent active:scale-[0.98]"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-rule px-3 text-sm font-semibold text-ink transition-all duration-150 hover:border-accent hover:bg-accent-soft hover:text-accent-hover active:scale-[0.98]"
                   >
                     {copied ? (
                       <Check className="size-4" strokeWidth={1.6} />
