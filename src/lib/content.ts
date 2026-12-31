@@ -116,7 +116,7 @@ export const snapshot = [
     note: { en: "Luxury Beauty Retail", th: "ค้าปลีกบิวตี้ลักชัวรี" },
   },
   {
-    value: "11",
+    value: "9",
     label: {
       en: "Documented L&D frameworks & completed initiatives",
       th: "กรอบงาน L&D และโครงการที่บันทึกไว้",
@@ -591,6 +591,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "new-recruit-member",
+    hidden: true, // recruitment pairing, two one-line deliverables, qualitative only
     index: "09",
     featured: false,
     category: "initiative",
@@ -619,6 +620,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "product-knowledge-development",
+    hidden: true, // overlaps product-training-workflow; two one-line deliverables
     index: "10",
     featured: false,
     category: "initiative",
@@ -647,7 +649,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "skincare-sales-boost",
-    index: "11",
+    index: "09",
     facts: [
       { en: "N1 skincare · 1 month · 1 store", th: "สกินแคร์ N1 · 1 เดือน · 1 สาขา" },
       { en: "4 short videos and 8 visual memory aids", th: "วิดีโอสั้น 4 เรื่อง และภาพช่วยจำ 8 ชิ้น" },
@@ -732,7 +734,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "konvy-ba-studio",
-    index: "12",
+    index: "10",
     featured: false,
     category: "app",
     title: {
@@ -760,7 +762,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "beautrium-interview-studio",
-    index: "13",
+    index: "11",
     featured: false,
     category: "app",
     title: {
@@ -788,7 +790,7 @@ const allProjects: Project[] = [
   },
   {
     slug: "mizumi-sunscreen-floor-lab",
-    index: "14",
+    index: "12",
     featured: false,
     category: "app",
     title: {
