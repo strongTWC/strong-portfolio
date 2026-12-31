@@ -92,7 +92,7 @@ export function Hero() {
               </a>
               <Link
                 href="/hr"
-                className="inline-flex min-h-11 items-center rounded-[6px] border border-accent px-[18px] text-sm font-semibold text-accent transition-all duration-150 hover:bg-accent-soft active:scale-[0.98]"
+                className="inline-flex min-h-11 items-center rounded-[6px] border border-accent px-[18px] text-sm font-semibold text-accent transition-all duration-150 hover:bg-accent-soft hover:text-accent-hover active:scale-[0.98]"
               >
                 {t(ui.hrSummary, lang)}
               </Link>

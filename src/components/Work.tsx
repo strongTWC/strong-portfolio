@@ -115,7 +115,7 @@ export function Work() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setFilter(item.id)}
-                  className={`min-h-[38px] rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
+                  className={`min-h-11 rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
                     selected
                       ? "border-accent bg-accent font-semibold text-surface"
                       : "border-rule bg-canvas text-ink hover:border-accent hover:text-accent"
