@@ -66,7 +66,7 @@ export function Capabilities() {
                 {frameworks.map((item) => (
                   <li
                     key={item}
-                    className="rounded-[4px] border border-rule px-3 py-2 text-sm text-ink"
+                    className="chip"
                   >
                     {lang === "th" ? frameworksTh[item] : item}
                   </li>
@@ -80,7 +80,7 @@ export function Capabilities() {
                 {tools.map((item) => (
                   <li
                     key={item}
-                    className="rounded-[4px] border border-rule px-3 py-2 text-sm text-ink"
+                    className="chip"
                   >
                     {item}
                   </li>

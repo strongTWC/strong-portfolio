@@ -111,7 +111,7 @@ export function Experience() {
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {languages.map((item) => (
-                <li key={item.en} className="rounded-[4px] border border-rule px-3 py-2 text-sm">
+                <li key={item.en} className="chip">
                   {t(item, lang)}
                 </li>
               ))}
@@ -123,7 +123,7 @@ export function Experience() {
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {openRoles.map((role) => (
-                <li key={role} className="rounded-[4px] border border-rule px-3 py-2 text-sm">
+                <li key={role} className="chip">
                   {role}
                 </li>
               ))}
