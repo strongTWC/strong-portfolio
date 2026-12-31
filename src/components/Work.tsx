@@ -18,8 +18,8 @@ type Filter = "all" | ProjectCategory;
 
 const filters: { id: Filter; key: "filterAll" | "filterLd" | "filterInitiatives" | "filterApps" }[] = [
   { id: "all", key: "filterAll" },
-  { id: "ld", key: "filterLd" },
   { id: "initiative", key: "filterInitiatives" },
+  { id: "ld", key: "filterLd" },
   { id: "app", key: "filterApps" },
 ];
 
@@ -34,7 +34,7 @@ export function Work() {
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   // Phones show 3 archive cards until "View more"; CSS only, so SSR matches.
-  // "All" starts at card 04, because 01-03 are the selected projects above.
+  // "All" then shows only the first group: completed work.
   const [expanded, setExpanded] = useState(false);
 
   const visible = useMemo(
@@ -134,23 +134,38 @@ export function Work() {
             })}
           </div>
 
-          <div
-            id="archive-list"
-            className={`mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${
-              expanded
-                ? ""
-                : filter === "all"
-                  ? "max-md:[&>*:nth-child(-n+3)]:hidden max-md:[&>*:nth-child(n+7)]:hidden"
-                  : "max-md:[&>*:nth-child(n+4)]:hidden"
-            }`}
-          >
-            {visible.map((project) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                onOpen={() => setActive(project)}
-              />
-            ))}
+          {/* Grouped by type, completed work first. Each group states its status once. */}
+          <div id="archive-list" className="mt-8 space-y-10">
+            {filters.map((group, groupIndex) => {
+              const items = visible.filter((project) => project.category === group.id);
+              if (items.length === 0) return null;
+              return (
+                <div
+                  key={group.id}
+                  className={!expanded && filter === "all" && groupIndex > 1 ? "max-md:hidden" : ""}
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-3">
+                    <h3 className="text-lg font-semibold text-ink">{t(ui[group.key], lang)}</h3>
+                    <p className="text-sm text-muted">
+                      {t(items[0].status, lang)} · {items.length}
+                    </p>
+                  </div>
+                  <div
+                    className={`mt-4 grid gap-4 md:grid-cols-2 ${
+                      group.id === "ld" ? "xl:grid-cols-3" : "lg:grid-cols-3"
+                    } ${!expanded && filter !== "all" ? "max-md:[&>*:nth-child(n+4)]:hidden" : ""}`}
+                  >
+                    {items.map((project) => (
+                      <ProjectCard
+                        key={project.slug}
+                        project={project}
+                        onOpen={() => setActive(project)}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
           {visible.length > 3 ? (
             <button
@@ -187,13 +202,20 @@ function ProjectCard({
   featured?: boolean;
 }) {
   const { lang } = useLanguage();
+  // In the archive the group heading carries the status, and each type gets its own density.
+  const compact = !featured && project.category === "app";
+  const points =
+    !featured && project.category === "initiative"
+      ? (project.facts ?? project.deliverables)
+      : null;
+  const Title = featured ? "h3" : "h4";
 
   return (
     <button
       type="button"
       onClick={onOpen}
       className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule p-5 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] ${
-        featured ? "min-h-[280px] bg-surface" : "min-h-[220px] bg-canvas"
+        featured ? "min-h-[280px] bg-surface" : "bg-canvas"
       }`}
     >
       <span
@@ -202,18 +224,35 @@ function ProjectCard({
       />
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
-        <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
-          {t(project.status, lang)}
-        </span>
+        {featured ? (
+          <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
+            {t(project.status, lang)}
+          </span>
+        ) : null}
       </div>
-      <div className="mt-5 h-px w-10 bg-accent transition-all group-hover:w-16" />
-      <h3 className="mt-4 text-lg font-semibold leading-snug text-ink">
+      {compact ? null : (
+        <div className="mt-5 h-px w-10 bg-accent transition-all group-hover:w-16" />
+      )}
+      <Title className={`text-lg font-semibold leading-snug text-ink ${compact ? "mt-2" : "mt-4"}`}>
         {t(project.title, lang)}
-      </h3>
-      <p className="mt-2 text-sm text-muted">{t(project.kicker, lang)}</p>
-      <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
-        {t(project.summary, lang)}
-      </p>
+      </Title>
+      {compact ? null : (
+        <p className="mt-2 text-sm text-muted">{t(project.kicker, lang)}</p>
+      )}
+      {points ? (
+        <ul className="mt-3 space-y-1.5">
+          {points.map((item) => (
+            <li key={item.en} className="flex gap-2 text-sm leading-6 text-ink">
+              <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-accent" />
+              {t(item, lang)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
+          {t(project.summary, lang)}
+        </p>
+      )}
       <span className="mt-auto block w-full pt-5">
         <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
           {project.href ? t(ui.liveDemo, lang) : t(ui.openCase, lang)}
@@ -335,6 +374,21 @@ function CaseDrawer({
                 label={t(ui.framework, lang)}
                 body={t(project.framework, lang)}
               />
+
+              {project.facts ? (
+                <div className="mt-6 border-t border-rule pt-5">
+                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                    {t(ui.facts, lang)}
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {project.facts.map((item) => (
+                      <li key={item.en} className="border-b border-rule pb-2 text-sm leading-6 text-ink">
+                        {t(item, lang)}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               <div className="mt-6 border-t border-rule pt-5">
                 <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
