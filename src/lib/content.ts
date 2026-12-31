@@ -115,12 +115,12 @@ export const snapshot = [
     note: { en: "Luxury Beauty Retail", th: "ค้าปลีกบิวตี้ลักชัวรี" },
   },
   {
-    value: "9",
+    value: "~300",
     label: {
-      en: "Documented L&D frameworks & completed initiatives",
-      th: "กรอบงาน L&D และโครงการที่บันทึกไว้",
+      en: "Employees supported through training as Assistant Trainer",
+      th: "พนักงานที่ได้รับการสนับสนุนด้านการอบรมในบทบาท Assistant Trainer",
     },
-    note: { en: "Portfolio archive", th: "คลังพอร์ตโฟลิโอ" },
+    note: { en: "At CHANEL", th: "ที่ CHANEL" },
   },
   {
     value: "3",
@@ -249,6 +249,10 @@ export const experience = {
   },
   highlights: [
     {
+      en: "Officially assigned Assistant Trainer for the final five years, supporting training for about 300 employees",
+      th: "ได้รับมอบหมายเป็น Assistant Trainer อย่างเป็นทางการในช่วง 5 ปีสุดท้าย สนับสนุนการอบรมพนักงานราว 300 คน",
+    },
+    {
       en: "Frontline luxury client consultation, service protocol execution, and product demonstrations",
       th: "ให้คำปรึกษาลูกค้าลักชัวรีหน้างาน ปฏิบัติตามพิธีการบริการ และสาธิตผลิตภัณฑ์",
     },
@@ -257,8 +261,8 @@ export const experience = {
       th: "สอนงานหน้างาน (OJT) สนับสนุนการปฐมนิเทศพนักงานใหม่ และอำนวยการเรียนรู้ความรู้ผลิตภัณฑ์",
     },
     {
-      en: "Field coaching support with structured observation and follow-up questioning",
-      th: "สนับสนุนการโค้ชหน้างานด้วยการสังเกตอย่างเป็นระบบและการตั้งคำถามติดตาม",
+      en: "Coached about 30 colleagues across four stores with structured observation and follow-up questioning",
+      th: "โค้ชเพื่อนร่วมงานราว 30 คนใน 4 สาขา ด้วยการสังเกตอย่างเป็นระบบและการตั้งคำถามติดตาม",
     },
     {
       en: "Retail KPI analysis via Dashboard (Power BI) to identify training needs (TNA) and coaching focus",
