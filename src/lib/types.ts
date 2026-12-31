@@ -18,6 +18,8 @@ export type Project = {
   status: Localized;
   context: Localized;
   framework: Localized;
+  /** Concrete, user-confirmed facts. Shown on the card and in the case note. */
+  facts?: Localized[];
   deliverables: Localized[];
   href?: string;
 };

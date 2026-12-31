@@ -66,6 +66,7 @@ export const ui = {
   status: { en: "Status", th: "สถานะ" },
   context: { en: "Context", th: "บริบท" },
   framework: { en: "Framework applied", th: "กรอบงานที่ใช้" },
+  facts: { en: "What happened", th: "สิ่งที่ทำและผล" },
   deliverables: { en: "Key components", th: "องค์ประกอบหลัก" },
   openLive: { en: "Open live demo", th: "เปิดเดโมออนไลน์" },
   capabilitiesTitle: { en: "Capabilities & toolkit", th: "ความสามารถและเครื่องมือ" },
@@ -647,6 +648,11 @@ export const projects: Project[] = [
   {
     slug: "skincare-sales-boost",
     index: "11",
+    facts: [
+      { en: "N1 skincare · 1 month · 1 store", th: "สกินแคร์ N1 · 1 เดือน · 1 สาขา" },
+      { en: "4 short videos and 8 visual memory aids", th: "วิดีโอสั้น 4 เรื่อง และภาพช่วยจำ 8 ชิ้น" },
+      { en: "About 5–10 people tried it (from memory); sales impact not measured", th: "มีคนลองใช้ประมาณ 5–10 คน (จากความจำ) ไม่ได้วัดผลยอดขาย" },
+    ],
     featured: false,
     category: "initiative",
     title: {
