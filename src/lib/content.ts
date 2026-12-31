@@ -67,6 +67,7 @@ export const ui = {
   framework: { en: "Framework applied", th: "กรอบงานที่ใช้" },
   facts: { en: "What happened", th: "สิ่งที่ทำและผล" },
   deliverables: { en: "Key components", th: "องค์ประกอบหลัก" },
+  fullCase: { en: "Read the full case (Thai)", th: "อ่านกรณีศึกษาฉบับเต็ม" },
   openLive: { en: "Open live demo", th: "เปิดเดโมออนไลน์" },
   capabilitiesTitle: { en: "Capabilities & toolkit", th: "ความสามารถและเครื่องมือ" },
   competencies: { en: "Core competencies", th: "สมรรถนะหลัก" },
@@ -653,6 +654,7 @@ const allProjects: Project[] = [
   {
     slug: "skincare-sales-boost",
     index: "09",
+    casePage: "/hr#case",
     facts: [
       { en: "N1 skincare · 1 month · 1 store", th: "สกินแคร์ N1 · 1 เดือน · 1 สาขา" },
       { en: "4 short videos and 8 visual memory aids", th: "วิดีโอสั้น 4 เรื่อง และภาพช่วยจำ 8 ชิ้น" },
