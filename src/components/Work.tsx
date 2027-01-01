@@ -230,8 +230,12 @@ function ArchiveCoverCard({
     <button
       type="button"
       onClick={onOpen}
-      className={`group flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white text-left transition-colors hover:border-accent focus-visible:border-accent ${highlighted ? "border-t-[5px] border-t-accent" : ""}`}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] focus-visible:border-accent`}
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+      />
       <div className="relative aspect-[2/1] w-full overflow-hidden bg-canvas md:aspect-video">
         <Image
           src={src}
@@ -244,11 +248,16 @@ function ArchiveCoverCard({
       <div className="flex w-full flex-1 flex-col p-5 md:p-6">
         <div className="flex items-start justify-between gap-2">
           <span className="display-latin tabular text-5xl text-accent">{project.index}</span>
-          {highlighted ? (
-            <span className="eyebrow rounded-[4px] bg-accent-soft px-2 py-1 text-[11px] font-bold text-accent">
-              {lang === "en" ? "Featured" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19"}
+          <div className="flex flex-col items-end gap-1.5">
+            {highlighted ? (
+              <span className="eyebrow text-[11px] font-bold text-accent">
+                {lang === "en" ? "Featured" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19"}
+              </span>
+            ) : null}
+            <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
+              {t(project.status, lang)}
             </span>
-          ) : null}
+          </div>
         </div>
         <h3 className="mt-4 text-xl font-bold leading-snug text-ink">{t(project.title, lang)}</h3>
         <p className="mt-2 text-sm font-semibold text-ink">{t(project.kicker, lang)}</p>
@@ -260,9 +269,11 @@ function ArchiveCoverCard({
           <p className="mt-2 text-sm leading-6 text-muted">{t(project.summary, lang)}</p>
         )}
         <span className="mt-auto block w-full pt-5">
-          <span className={`flex items-center justify-between gap-2 border-t border-rule pt-4 text-xs font-bold ${highlighted ? "text-accent" : "text-muted"}`}>
-            {t(project.status, lang)}
-            <ArrowRight className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" strokeWidth={1.6} aria-hidden="true" />
+          <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
+            {t(ui.openCase, lang)}
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-surface">
+              <ArrowRight className="size-4" strokeWidth={1.6} aria-hidden="true" />
+            </span>
           </span>
         </span>
       </div>
