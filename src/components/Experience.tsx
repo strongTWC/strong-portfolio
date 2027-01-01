@@ -67,14 +67,14 @@ export function Experience() {
                 </h3>
                 <p className="tabular text-sm text-muted">{t(experience.dates, lang)}</p>
               </div>
-              <p className="mt-3 text-sm font-medium text-ink">
+              <p className="mt-3 text-base font-medium leading-6 text-ink sm:text-sm">
                 {t(experience.role, lang)}
               </p>
               <ul className="mt-5 space-y-3">
                 {experience.highlights.map((item) => (
                   <li
                     key={item.en}
-                    className="border-t border-rule pt-3 text-sm leading-7 text-ink/85 lg:text-muted"
+                    className="border-t border-rule pt-3 text-base leading-6 text-ink sm:text-sm sm:leading-7 lg:text-muted"
                   >
                     {t(item, lang)}
                   </li>
@@ -88,7 +88,7 @@ export function Experience() {
               </p>
               <div className="mt-4 border-t border-rule pt-5">
                 <h3 className="text-lg font-semibold">{education.school}</h3>
-                <p className="mt-2 text-sm leading-7 text-ink/85 lg:text-muted">
+                <p className="mt-2 text-base leading-6 text-ink sm:text-sm sm:leading-7 lg:text-muted">
                   {t(education.detail, lang)}
                 </p>
               </div>
@@ -229,7 +229,7 @@ function CourseList({ lang }: { lang: Lang }) {
           <button ref={closeRef} type="button" className="inline-flex size-11 shrink-0 items-center justify-center rounded-[6px] border border-rule hover:border-accent hover:text-accent" aria-label={t(ui.close, lang)} onClick={() => { setActive(null); anchor.focus(); }}><X aria-hidden="true" className="size-4" /></button>
         </div>
         <p className="mt-2 text-xs text-muted">{t(course.meta, lang)}</p>
-        <p className="mt-3 border-t border-rule pt-3 text-sm leading-6 text-ink">{t(courseApplications[course.org], lang)}</p>
+        <p className="mt-3 border-t border-rule pt-3 text-base leading-6 text-ink sm:text-sm">{t(courseApplications[course.org], lang)}</p>
       </div>, document.body,
     );
   })() : null;
@@ -245,8 +245,8 @@ function CourseList({ lang }: { lang: Lang }) {
                 onClick={(event) => { const anchor = event.currentTarget; setActive(opened ? null : { course, anchor }); }}
                 className={`group flex w-full items-center justify-between gap-3 rounded-[12px] px-4 py-4 text-left transition-colors lg:rounded-[6px] lg:px-0 hover:bg-accent-soft focus-visible:bg-accent-soft ${opened ? "bg-accent-soft" : ""}`}>
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-ink">{course.org}</span>
-                  <span className="mt-1 block text-sm text-ink">{t(course.title, lang)}</span>
+                  <span className="block text-base font-semibold leading-6 text-ink sm:text-sm">{course.org}</span>
+                  <span className="mt-1 block text-base leading-6 text-ink sm:text-sm">{t(course.title, lang)}</span>
                   <span className="mt-1 block text-sm text-muted">{t(course.meta, lang)}</span>
                 </span>
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas/60 text-accent group-hover:border-accent lg:rounded-[6px] lg:bg-transparent"><ChevronDown aria-hidden="true" className={`size-4 transition-transform ${opened ? "rotate-180" : ""}`} /></span>

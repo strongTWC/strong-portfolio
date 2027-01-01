@@ -19,22 +19,22 @@ export function Snapshot() {
             {t(ui.snapshotTitle, lang)}
           </p>
         </Reveal>
-        <div className="mt-8 grid gap-px bg-rule sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-px bg-rule xl:grid-cols-4">
           {snapshot.map((item, index) => (
-            <Reveal key={item.label.en} delay={index * 0.05} className="h-full bg-canvas">
-              <article className="flex h-full min-h-[168px] flex-col justify-between bg-canvas px-0 py-6 sm:px-6">
+            <Reveal key={item.label.en} delay={index * 0.05} className="h-full min-w-0 bg-canvas">
+              <article className="flex h-full min-w-0 flex-col bg-canvas px-3 py-4 sm:min-h-[168px] sm:justify-between sm:px-6 sm:py-6">
                 <p
                   className={`display-latin tabular whitespace-nowrap text-ink ${
                     item.value.length > 4
-                      ? "text-[2.35rem] sm:text-[2.7rem]"
-                      : "text-[3.4rem] sm:text-[4rem]"
+                      ? "text-[clamp(1.5rem,6.7vw,2.35rem)] sm:text-[2.7rem]"
+                      : "text-[2.65rem] sm:text-[4rem]"
                   }`}
                 >
                   {item.value}
                 </p>
-                <div className="mt-4">
-                  <p className="text-sm font-medium text-ink">{t(item.label, lang)}</p>
-                  <p className="mt-1 text-sm text-muted">{t(item.note, lang)}</p>
+                <div className="mt-3 sm:mt-4">
+                  <p className="text-base font-medium leading-6 text-ink sm:text-sm">{t(item.label, lang)}</p>
+                  <p className="mt-1 text-sm leading-5 text-muted">{t(item.note, lang)}</p>
                 </div>
               </article>
             </Reveal>

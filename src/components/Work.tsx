@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -77,7 +77,7 @@ export function Work() {
               >
                 {t(ui.selectedProjects, lang)}
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-7 text-muted">
+              <p className="mt-4 max-w-sm text-base leading-6 text-muted sm:text-sm sm:leading-7">
                 {t(ui.selectedLead, lang)}
               </p>
               <a
@@ -118,7 +118,7 @@ export function Work() {
             >
               {t(ui.archiveTitle, lang)}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+            <p className="mt-3 max-w-2xl text-base leading-6 text-muted sm:text-sm sm:leading-7">
               {t(ui.archiveLead, lang)}
             </p>
           </Reveal>
@@ -271,16 +271,16 @@ function ArchiveCoverCard({
           </div>
         </div>
         <h3 className="mt-4 text-xl font-bold leading-snug text-ink">{t(project.title, lang)}</h3>
-        <p className="mt-2 text-sm font-semibold text-ink">{t(project.kicker, lang)}</p>
+        <p className="mt-2 text-base font-semibold leading-6 text-ink sm:text-sm">{t(project.kicker, lang)}</p>
         {highlighted && project.facts ? (
-          <p className="mt-2 text-sm leading-6 text-muted">
+          <p className="mt-2 text-base leading-6 text-muted sm:text-sm">
             {project.facts.slice(0, 2).map((fact) => t(fact, lang)).join(". ")}.
           </p>
         ) : (
-          <p className="mt-2 text-sm leading-6 text-muted">{t(project.summary, lang)}</p>
+          <p className="mt-2 text-base leading-6 text-muted sm:text-sm">{t(project.summary, lang)}</p>
         )}
         <span className="mt-auto block w-full pt-5">
-          <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
+          <span className="flex min-h-11 items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
             {t(ui.openCase, lang)}
             <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-surface">
               <ArrowRight className="size-4" strokeWidth={1.6} aria-hidden="true" />
@@ -307,10 +307,10 @@ function FeaturedCaseCard({ project, onOpen }: { project: Project; onOpen: () =>
           </div>
           <h3 className={`mt-3 font-bold leading-snug text-ink ${highlighted ? "text-xl sm:text-2xl" : "text-lg"}`}>{t(project.title, lang)}</h3>
           {highlighted && project.facts ? (
-            <ul className="mt-2 space-y-1 text-sm leading-6 text-ink">
+            <ul className="mt-2 space-y-1 text-base leading-6 text-ink sm:text-sm">
               {project.facts.slice(0, 2).map((fact) => <li key={fact.en}>{t(fact, lang)}</li>)}
             </ul>
-          ) : <p className="mt-2 text-sm leading-6 text-muted">{t(project.summary, lang)}</p>}
+          ) : <p className="mt-2 text-base leading-6 text-muted sm:text-sm">{t(project.summary, lang)}</p>}
         </div>
         {highlighted ? (
           <div className="relative hidden min-h-[110px] overflow-hidden rounded-[4px] border border-rule sm:block">
@@ -340,6 +340,7 @@ function ProjectCard({
   const { lang } = useLanguage();
   // In the archive the group heading carries the status, and each type gets its own density.
   const compact = !featured && project.category === "app";
+  const hasVideo = project.slug === "beautrium-interview-studio";
   const points =
     !featured && project.category === "initiative"
       ? (project.facts ?? project.deliverables)
@@ -361,6 +362,12 @@ function ProjectCard({
       />
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
         <CaseNumber index={project.index} />
+        {hasVideo ? (
+          <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold text-accent-hover">
+            <Play aria-hidden="true" className="size-3.5" />
+            {lang === "th" ? "วิดีโอ 26 วิ" : "26s video"}
+          </span>
+        ) : null}
         {featured && project.category !== "ld" ? (
           <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
             {t(project.status, lang)}
@@ -374,27 +381,27 @@ function ProjectCard({
         {t(project.title, lang)}
       </Title>
       {compact ? null : (
-        <p className="mt-2 text-sm text-muted">{t(project.kicker, lang)}</p>
+        <p className="mt-2 text-base leading-6 text-muted sm:text-sm">{t(project.kicker, lang)}</p>
       )}
       {points ? (
         <ul className="mt-3 space-y-1.5">
           {points.map((item) => (
-            <li key={item.en} className="flex gap-2 text-sm leading-6 text-ink">
+            <li key={item.en} className="flex gap-2 text-base leading-6 text-ink sm:text-sm">
               <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-accent" />
               {t(item, lang)}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
+        <p className="mt-3 line-clamp-3 text-base leading-6 text-muted sm:text-sm">
           {featured && project.slug === "skincare-sales-boost" && project.facts
             ? project.facts.slice(0, 2).map((fact) => t(fact, lang)).join(". ") + "."
             : t(project.summary, lang)}
         </p>
       )}
       <span className="mt-auto block w-full pt-5">
-        <span className="flex items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
-          {t(ui.openCase, lang)}
+        <span className="flex min-h-11 items-center justify-between gap-2 border-t border-rule pt-4 text-sm font-semibold text-accent">
+          {hasVideo ? (lang === "th" ? "ดูเดโมและรายละเอียด" : "Watch demo & details") : t(ui.openCase, lang)}
           <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-surface">
             <ArrowRight className="size-4" strokeWidth={1.6} />
           </span>
@@ -429,7 +436,7 @@ function CaseDrawer({
       const dialog = document.querySelector<HTMLElement>("[role='dialog']");
       if (!dialog) return;
       const focusable = dialog.querySelectorAll<HTMLElement>(
-        "a[href], button:not([disabled])",
+        "a[href], button:not([disabled]), video[controls]",
       );
       if (focusable.length === 0) return;
       const first = focusable[0];
@@ -500,9 +507,35 @@ function CaseDrawer({
               <h2 id="case-title" className="mt-4 text-2xl font-semibold leading-snug">
                 {t(project.title, lang)}
               </h2>
-              <p className="mt-3 text-sm leading-7 text-muted">
+              <p className="mt-3 text-base leading-6 text-muted sm:text-sm sm:leading-7">
                 {t(project.summary, lang)}
               </p>
+
+              {project.slug === "beautrium-interview-studio" ? (
+                <figure className="mt-4 rounded-[10px] border border-rule bg-surface p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="eyebrow text-xs font-bold text-accent">{lang === "th" ? "ตัวอย่างผลงานส่วนตัว" : "Independent portfolio concept"}</p>
+                    <span className="rounded-[4px] bg-canvas px-2 py-1 text-xs font-semibold text-muted">0:26</span>
+                  </div>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug">BEAUTRIUM Mobile UI Demo</h3>
+                  <p className="mt-2 text-sm leading-6 text-ink">{lang === "th" ? "ถาม 3 ข้อ · เปรียบเทียบสูตร · Microlearning พร้อม Feedback" : "Three questions · product comparison · microlearning with feedback"}</p>
+                  <video
+                    className="mx-auto mt-4 block aspect-[9/16] max-h-[64svh] w-full max-w-[300px] rounded-[8px] bg-ink object-contain"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster="/videos/beautrium-mobile-ui-poster.jpg"
+                    aria-label={lang === "th" ? "วิดีโอตัวอย่างการใช้งาน BEAUTRIUM Mobile UI ความยาว 26 วินาที" : "BEAUTRIUM Mobile UI demo video, 26 seconds"}
+                    aria-describedby="beautrium-video-note"
+                  >
+                    <source src="/videos/beautrium-mobile-ui.mp4" type="video/mp4" />
+                    {lang === "th" ? "เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ" : "Your browser does not support this video."}
+                  </video>
+                  <figcaption id="beautrium-video-note" className="mt-4 text-xs leading-5 text-muted">
+                    {lang === "th" ? "ต้นแบบอิสระโดย TAWATCHAI JARCHAIYAPHUM ไม่ใช่แอปทางการของ BEAUTRIUM ข้อมูล ราคา คะแนน 10/10 แผนทดลอง 30 วัน และเป้าหมาย 80% เป็นตัวอย่างหรือข้อเสนอ ไม่ใช่ผลการใช้งานจริง" : "Independent concept by TAWATCHAI JARCHAIYAPHUM, not an official BEAUTRIUM application. Data, prices, the 10/10 score, 30-day pilot and 80% target are illustrative or proposed, not measured results."}
+                  </figcaption>
+                </figure>
+              ) : null}
 
               {project.facts ? (
                 <div className="mt-4 rounded-[6px] border border-accent/15 bg-accent-soft p-4">
@@ -511,7 +544,7 @@ function CaseDrawer({
                   </p>
                   <ul className="mt-3 space-y-2">
                     {project.facts.map((item) => (
-                      <li key={item.en} className="text-sm leading-6 text-ink">
+                      <li key={item.en} className="text-base leading-6 text-ink sm:text-sm">
                         {t(item, lang)}
                       </li>
                     ))}
@@ -538,7 +571,7 @@ function CaseDrawer({
                   {project.deliverables.map((item) => (
                     <li
                       key={item.en}
-                      className="text-sm leading-6 text-ink"
+                      className="text-base leading-6 text-ink sm:text-sm"
                     >
                       {t(item, lang)}
                     </li>
@@ -586,7 +619,7 @@ function DrawerBlock({ label, body }: { label: string; body: string }) {
       <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
       </p>
-      <p className="mt-2 text-sm leading-7 text-ink">{body}</p>
+      <p className="mt-2 text-base leading-6 text-ink sm:text-sm sm:leading-7">{body}</p>
     </div>
   );
 }
