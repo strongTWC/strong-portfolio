@@ -47,3 +47,19 @@ test("project numbers and the app count match the visible projects", () => {
   const apps = projects.filter((project) => project.category === "app").length;
   assert.equal(snapshot[2].value, String(apps));
 });
+
+import { capabilityDetails } from "../src/lib/capability-details.ts";
+
+test("every competency, framework and tool has a bilingual detail", () => {
+  const keys = [...content.competencies.map((item) => item.title.en), ...content.frameworks, ...content.tools];
+  assert.equal(Object.keys(capabilityDetails).length, keys.length);
+  for (const key of keys) {
+    const detail = capabilityDetails[key];
+    assert.ok(detail, `Missing detail: ${key}`);
+    for (const field of [detail.status, detail.body]) {
+      assert.ok(field.en.trim());
+      assert.match(field.th, THAI);
+      assert.doesNotMatch(field.en, THAI);
+    }
+  }
+});
