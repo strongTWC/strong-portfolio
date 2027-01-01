@@ -6,8 +6,6 @@ import { LessonQuiz } from "@/components/LessonQuiz";
 import { EMAIL, LINKEDIN, hr } from "@/lib/content";
 import { t, type Lang } from "@/lib/types";
 
-const FILES = "https://tawatchai-portfolio-nine.vercel.app";
-
 function Action({
   href,
   primary,
@@ -164,12 +162,9 @@ export function HrView({ lang }: { lang: Lang }) {
           </p>
 
           <div id="work-samples" className="mb-6 rounded-[6px] border border-rule bg-surface p-4 sm:p-5">
-            <h3 className="text-lg font-bold">{c("workSamples")}</h3>
-            <p className="mt-1 mb-3 text-sm text-muted">{c("samples")}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Action href={`${FILES}/work-samples/skincare-30-minute-lesson-plan-v3.pdf`}>{c("lessonPlan")}</Action>
-              <Action href={`${FILES}/work-samples/skincare-floor-coaching-guide-v3.pdf`}>{c("guide")}</Action>
-            </div>
+            <h3 className="text-lg font-bold">{lang === "en" ? "Training Evaluation Toolkit" : "\u0e0a\u0e38\u0e14\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e21\u0e37\u0e2d\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e1d\u0e36\u0e01\u0e2d\u0e1a\u0e23\u0e21"}</h3>
+            <p className="mt-1 mb-3 text-sm text-muted">{lang === "en" ? "View three illustrative English assessment and follow-up sheets in the portfolio." : "\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e20\u0e32\u0e29\u0e32\u0e2d\u0e31\u0e07\u0e01\u0e24\u0e29 3 \u0e41\u0e1a\u0e1a \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e41\u0e25\u0e30\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e1c\u0e25\u0e43\u0e19\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e42\u0e1f\u0e25\u0e34\u0e42\u0e2d"}</p>
+            <Link href={`/?lang=${lang}#evaluation-toolkit`} className="btn btn-outline">{lang === "en" ? "View evaluation sheets" : "\u0e14\u0e39\u0e15\u0e31\u0e27\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e41\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19"}</Link>
           </div>
 
           <Step

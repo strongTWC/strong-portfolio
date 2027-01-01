@@ -16,6 +16,7 @@ import { useLanguage } from "@/lib/language";
 import { t, type Project, type ProjectCategory } from "@/lib/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { Reveal } from "./Reveal";
+import { EvaluationToolkit } from "./EvaluationToolkit";
 
 type Filter = "all" | ProjectCategory;
 
@@ -100,6 +101,7 @@ export function Work() {
               ))}
             </div>
           </div>
+          <EvaluationToolkit lang={lang} />
         </div>
       </section>
 
