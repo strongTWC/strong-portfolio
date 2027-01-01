@@ -41,17 +41,17 @@ export const ui = {
     en: "Full-length studio portrait of Tong Tawatchai",
     th: "ภาพเต็มตัวในสตูดิโอของตอง ธวัชชัย",
   },
-  snapshotTitle: { en: "Verified snapshot", th: "ข้อมูลที่ยืนยันแล้ว" },
+  snapshotTitle: { en: "Experience at a glance", th: "ภาพรวมประสบการณ์" },
   selectedProjects: { en: "Selected projects", th: "ผลงานที่คัดสรร" },
   selectedLead: {
-    en: "A focused set of learning frameworks and operating tools, documented as portfolio demonstrations.",
-    th: "ชุดกรอบการเรียนรู้และเครื่องมือปฏิบัติงานที่คัดมา จัดทำเป็นตัวอย่างผลงานในพอร์ตโฟลิโอ",
+    en: "A completed skincare initiative, followed by two portfolio demonstrations of coaching and learning design.",
+    th: "โครงการสกินแคร์จากประสบการณ์จริง ตามด้วยตัวอย่างผลงานด้านการโค้ชและการออกแบบการเรียนรู้",
   },
   viewArchive: { en: "View full archive", th: "ดูคลังผลงานทั้งหมด" },
   archiveTitle: { en: "Work archive", th: "คลังผลงาน" },
   archiveLead: {
-    en: "Filter by type. Each entry opens a concise case note with scope, framework, and deliverables.",
-    th: "กรองตามประเภท แต่ละรายการเปิดบันทึกกรณีศึกษาแบบกระชับ พร้อมขอบเขต กรอบงาน และสิ่งที่ส่งมอบ",
+    en: "L&D frameworks are portfolio demonstrations; completed initiatives reflect work experience. Select a case to explore its scope and deliverables.",
+    th: "กรอบงาน L&D เป็นตัวอย่างผลงาน ส่วนโครงการที่เสร็จแล้วมาจากประสบการณ์จริง เลือกดูขอบเขตและชิ้นงานของแต่ละกรณีศึกษาได้",
   },
   filterAll: { en: "All", th: "ทั้งหมด" },
   filterLd: { en: "L&D Frameworks", th: "กรอบงาน L&D" },
@@ -98,8 +98,8 @@ export const ui = {
     th: "มาสร้างงานด้วยกัน",
   },
   copyright: {
-    en: "© 2026 Tong Tawatchai · Portfolio Demonstration & Archive",
-    th: "© 2026 ตอง ธวัชชัย · ตัวอย่างผลงานและคลังพอร์ตโฟลิโอ",
+    en: "© 2026 Tong Tawatchai",
+    th: "© 2026 ตอง ธวัชชัย",
   },
   categoryLd: { en: "L&D Framework", th: "กรอบงาน L&D" },
   categoryInitiative: { en: "Completed Initiative", th: "โครงการที่เสร็จแล้ว" },
@@ -854,7 +854,11 @@ const allProjects: Project[] = [
 
 export const projects = allProjects.filter((project) => !project.hidden);
 
-export const featuredProjects = projects.filter((project) => project.featured);
+const featuredOrder = ["skincare-sales-boost", "grow-coaching", "luxury-service-protocol"];
+export const featuredProjects = featuredOrder.flatMap((slug) => {
+  const project = projects.find((item) => item.slug === slug);
+  return project ? [project] : [];
+});
 
 // The recruiter page at /hr (Thai) and /hr/en (English).
 export const hr = {
@@ -898,8 +902,9 @@ export const hr = {
   retention: { en: "Whether the behaviour lasted", th: "การคงอยู่ของพฤติกรรม" },
   sales: { en: "Effect on sales", th: "ผลต่อยอดขาย" },
   samples: { en: "Work samples (rebuilt afterwards for this portfolio, not the materials used in training)", th: "ตัวอย่างชิ้นงาน (จัดทำย้อนหลังเพื่อพอร์ต ไม่ใช่สื่อที่ใช้อบรมจริง)" },
-  lessonPlan: { en: "30-minute lesson plan (PDF)", th: "แผนการสอน 30 นาที (PDF)" },
-  guide: { en: "Floor coaching guide (PDF)", th: "คู่มือโค้ชหน้างาน (PDF)" },
+  workSamples: { en: "Work samples", th: "ชิ้นงานประกอบ" },
+  lessonPlan: { en: "Lesson plan & assessment (PDF)", th: "แผนสอนและการประเมิน (PDF)" },
+  guide: { en: "Floor coaching checklist (PDF)", th: "เช็กลิสต์โค้ชหน้างาน (PDF)" },
   summary: { en: "3 takeaways", th: "สรุป 3 ข้อ" },
   take1: { en: "Start at the moment the customer is already interested", th: "เริ่มจากจังหวะที่ลูกค้าสนใจอยู่แล้ว" },
   take2: { en: "Keep materials short for the floor, then review every week", th: "สื่อสั้นใช้หน้างานได้ แล้วทบทวนทุกสัปดาห์" },
