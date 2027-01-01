@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Check, Copy, Mail, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL, LINKEDIN, ui } from "@/lib/content";
 import { useLanguage } from "@/lib/language";
 import { t } from "@/lib/types";
@@ -27,24 +27,45 @@ function LinkedInIcon() {
 
 export function Connect() {
   const { lang } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copied = copyStatus === "copied";
+  const feedback = copied
+    ? (lang === "th" ? "คัดลอกอีเมลแล้ว" : "Email copied")
+    : copyStatus === "failed"
+      ? (lang === "th" ? "คัดลอกไม่สำเร็จ กรุณาเลือกคัดลอกจากข้อความ" : "Couldn't copy. Please select the email.")
+      : "";
+
+  useEffect(() => () => {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+  }, []);
 
   async function copyEmail() {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    let success = false;
     try {
       await navigator.clipboard.writeText(EMAIL);
+      success = true;
     } catch {
+      const previousFocus = document.activeElement as HTMLElement | null;
       const field = document.createElement("textarea");
       field.value = EMAIL;
       field.setAttribute("readonly", "");
-      field.style.position = "absolute";
+      field.style.position = "fixed";
       field.style.left = "-9999px";
       document.body.appendChild(field);
-      field.select();
-      document.execCommand("copy");
-      document.body.removeChild(field);
+      try {
+        field.select();
+        success = document.execCommand("copy");
+      } catch {
+        success = false;
+      } finally {
+        field.remove();
+        previousFocus?.focus({ preventScroll: true });
+      }
     }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    setCopyStatus(success ? "copied" : "failed");
+    if (success) resetTimer.current = setTimeout(() => setCopyStatus("idle"), 3000);
   }
 
   return (
@@ -78,7 +99,7 @@ export function Connect() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="btn btn-quiet"
+                    className={`btn min-w-11 ${copied ? "btn-outline bg-accent-soft" : "btn-quiet"}`}
                   >
                     {copied ? (
                       <Check className="size-4" strokeWidth={1.6} />
@@ -87,10 +108,10 @@ export function Connect() {
                     )}
                     {copied ? t(ui.copied, lang) : t(ui.copyEmail, lang)}
                   </button>
-                  <p className="sr-only" aria-live="polite">
-                    {copied ? t(ui.copied, lang) : ""}
-                  </p>
                 </div>
+                <p role="status" className={`mt-1 min-h-5 text-xs font-medium ${copyStatus === "failed" ? "text-ink" : "text-accent"}`}>
+                  {feedback}
+                </p>
               </div>
             </div>
 
@@ -106,9 +127,10 @@ export function Connect() {
                   href={LINKEDIN}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-ink hover:text-accent"
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 break-all text-sm font-medium text-ink transition-colors hover:text-accent active:text-accent"
                 >
                   linkedin.com/in/tawatchaij
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-accent -rotate-45" />
                 </a>
               </div>
             </div>
@@ -127,7 +149,7 @@ export function Connect() {
 
             <a
               href={`mailto:${EMAIL}`}
-              className="group mt-2 flex min-h-[180px] flex-col justify-between gap-6 rounded-[6px] bg-accent p-6 text-surface transition-all duration-200 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-[0_14px_30px_rgba(0,122,77,0.25)] active:translate-y-0 active:scale-[0.99]"
+              className="group mt-2 flex min-h-[180px] flex-col justify-between gap-6 rounded-[6px] bg-accent-hover p-6 text-surface transition-all duration-200 hover:-translate-y-1 hover:bg-accent hover:shadow-[0_14px_30px_rgba(0,122,77,0.25)] active:translate-y-0 active:scale-[0.99]"
             >
               <p className="display text-[2.4rem] leading-[0.9]">
                 {t(ui.ctaCard, lang)}

@@ -139,7 +139,7 @@ export function Work() {
                     setFilter(item.id);
                     setExpanded(false);
                   }}
-                  className={`min-h-11 rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
+                  className={`min-h-11 min-w-11 rounded-[6px] border px-3.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
                     selected
                       ? "border-accent bg-accent font-semibold text-surface"
                       : "border-rule bg-canvas text-ink hover:border-accent hover:text-accent"
@@ -239,8 +239,9 @@ function ArchiveCoverCard({
   return (
     <button
       type="button"
+      aria-haspopup="dialog"
       onClick={onOpen}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] focus-visible:border-accent`}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] active:border-accent focus-visible:border-accent`}
     >
       <span
         aria-hidden="true"
@@ -295,8 +296,8 @@ function FeaturedCaseCard({ project, onOpen }: { project: Project; onOpen: () =>
   const { lang } = useLanguage();
   const highlighted = project.slug === "skincare-sales-boost";
   return (
-    <button type="button" onClick={onOpen}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border p-4 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] sm:p-5 ${highlighted ? "border-accent/30 bg-accent-soft" : "border-rule bg-surface"}`}>
+    <button type="button" aria-haspopup="dialog" onClick={onOpen}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border p-4 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] active:border-accent focus-visible:border-accent sm:p-5 ${highlighted ? "border-accent/30 bg-accent-soft" : "border-rule bg-surface"}`}>
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
       <div className={`grid w-full gap-4 ${highlighted ? "sm:grid-cols-[minmax(0,1fr)_minmax(100px,0.4fr)]" : ""}`}>
         <div className="min-w-0">
@@ -348,8 +349,9 @@ function ProjectCard({
   return (
     <button
       type="button"
+      aria-haspopup="dialog"
       onClick={onOpen}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule p-5 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] ${
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule p-5 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] active:border-accent focus-visible:border-accent ${
         featured ? "min-h-[280px] bg-surface" : "bg-canvas"
       }`}
     >

@@ -31,6 +31,7 @@ export function TopButton() {
     <a
       href="#top"
       aria-label={t(ui.backToTop, lang)}
+      title={t(ui.backToTop, lang)}
       className="btn btn-primary fixed right-5 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-30 size-12 rounded-full p-0 shadow-[0_6px_18px_rgba(0,122,77,0.22)] sm:right-8 sm:w-auto sm:rounded-[6px] sm:px-5"
     >
       <ArrowUp aria-hidden="true" className="size-4" strokeWidth={1.8} />
