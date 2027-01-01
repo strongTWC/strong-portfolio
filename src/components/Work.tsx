@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
@@ -23,6 +24,12 @@ const filters: { id: Filter; key: "filterAll" | "filterLd" | "filterInitiatives"
   { id: "ld", key: "filterLd" },
   { id: "app", key: "filterApps" },
 ];
+
+const coverProjects = [
+  { slug: "skincare-sales-boost", src: "/images/archive/cover-09.jpg" },
+  { slug: "luxury-service-protocol", src: "/images/archive/cover-01.jpg" },
+  { slug: "grow-coaching", src: "/images/archive/cover-02.jpg" },
+] as const;
 
 function categoryLabel(category: ProjectCategory, lang: "en" | "th") {
   if (category === "ld") return t(ui.categoryLd, lang);
@@ -45,6 +52,13 @@ export function Work() {
         : projects.filter((project) => project.category === filter),
     [filter],
   );
+
+  const spotlight = coverProjects.flatMap(({ slug, src }) => {
+    const project = visible.find((item) => item.slug === slug);
+    return project ? [{ project, src }] : [];
+  });
+  const spotlightSlugs = new Set(spotlight.map(({ project }) => project.slug));
+  const rest = visible.filter((project) => !spotlightSlugs.has(project.slug));
 
   return (
     <>
@@ -95,9 +109,10 @@ export function Work() {
       >
         <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
           <Reveal>
+            <p className="eyebrow mb-3 text-xs font-bold text-accent">{lang === "en" ? "Portfolio Demonstration & Archive" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e08\u0e33\u0e25\u0e2d\u0e07\u0e41\u0e25\u0e30\u0e04\u0e25\u0e31\u0e07\u0e1c\u0e25\u0e07\u0e32\u0e19"}</p>
             <h2
               id="archive-title"
-              className="display text-[clamp(2.6rem,5vw,4.2rem)]"
+              className="display text-[clamp(2.6rem,6vw,5.4rem)]"
             >
               {t(ui.archiveTitle, lang)}
             </h2>
@@ -134,15 +149,23 @@ export function Work() {
             })}
           </div>
 
-          {/* Grouped by type, completed work first. Each group states its status once. */}
+          {spotlight.length > 0 ? (
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3" data-archive-spotlight>
+              {spotlight.map(({ project, src }) => (
+                <ArchiveCoverCard key={project.slug} project={project} src={src} onOpen={() => setActive(project)} />
+              ))}
+            </div>
+          ) : null}
+
+          {/* Keep every remaining project in its existing category and filter. */}
           <div id="archive-list" className="mt-8 space-y-10">
-            {filters.map((group, groupIndex) => {
-              const items = visible.filter((project) => project.category === group.id);
+            {filters.map((group) => {
+              const items = rest.filter((project) => project.category === group.id);
               if (items.length === 0) return null;
               return (
                 <div
                   key={group.id}
-                  className={!expanded && filter === "all" && groupIndex > 2 ? "max-md:hidden" : ""}
+                  className={!expanded && filter === "all" && spotlight.length === 3 ? "max-md:hidden" : (!expanded && filter === "all" && group.id === "app" ? "max-md:hidden" : "")}
                 >
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-3">
                     <h3 className="text-lg font-semibold text-ink">{t(ui[group.key], lang)}</h3>
@@ -153,7 +176,7 @@ export function Work() {
                   <div
                     className={`mt-4 grid gap-4 md:grid-cols-2 ${
                       group.id === "ld" ? "xl:grid-cols-3" : "lg:grid-cols-3"
-                    } ${!expanded && filter !== "all" ? "max-md:[&>*:nth-child(n+4)]:hidden" : ""}`}
+                    } ${!expanded && filter !== "all" ? (spotlight.length === 2 ? "max-md:[&>*:nth-child(n+2)]:hidden" : spotlight.length === 1 ? "max-md:[&>*:nth-child(n+3)]:hidden" : "max-md:[&>*:nth-child(n+4)]:hidden") : ""}`}
                   >
                     {items.map((project) => (
                       <ProjectCard
@@ -189,6 +212,61 @@ export function Work() {
 
       <CaseDrawer project={active} onClose={() => setActive(null)} />
     </>
+  );
+}
+
+function ArchiveCoverCard({
+  project,
+  src,
+  onOpen,
+}: {
+  project: Project;
+  src: string;
+  onOpen: () => void;
+}) {
+  const { lang } = useLanguage();
+  const highlighted = project.slug === "skincare-sales-boost";
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className={`group flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-rule bg-white text-left transition-colors hover:border-accent focus-visible:border-accent ${highlighted ? "border-t-[5px] border-t-accent" : ""}`}
+    >
+      <div className="relative aspect-[2/1] w-full overflow-hidden bg-canvas md:aspect-video">
+        <Image
+          src={src}
+          alt=""
+          fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 400px"
+          className="object-cover object-[center_45%] grayscale contrast-105"
+        />
+      </div>
+      <div className="flex w-full flex-1 flex-col p-5 md:p-6">
+        <div className="flex items-start justify-between gap-2">
+          <span className="display-latin tabular text-5xl text-accent">{project.index}</span>
+          {highlighted ? (
+            <span className="eyebrow rounded-[4px] bg-accent-soft px-2 py-1 text-[11px] font-bold text-accent">
+              {lang === "en" ? "Featured" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19"}
+            </span>
+          ) : null}
+        </div>
+        <h3 className="mt-4 text-xl font-bold leading-snug text-ink">{t(project.title, lang)}</h3>
+        <p className="mt-2 text-sm font-semibold text-ink">{t(project.kicker, lang)}</p>
+        {highlighted && project.facts ? (
+          <p className="mt-2 text-sm leading-6 text-muted">
+            {project.facts.slice(0, 2).map((fact) => t(fact, lang)).join(". ")}.
+          </p>
+        ) : (
+          <p className="mt-2 text-sm leading-6 text-muted">{t(project.summary, lang)}</p>
+        )}
+        <span className="mt-auto block w-full pt-5">
+          <span className={`flex items-center justify-between gap-2 border-t border-rule pt-4 text-xs font-bold ${highlighted ? "text-accent" : "text-muted"}`}>
+            {t(project.status, lang)}
+            <ArrowRight className="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" strokeWidth={1.6} aria-hidden="true" />
+          </span>
+        </span>
+      </div>
+    </button>
   );
 }
 
