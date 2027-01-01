@@ -170,8 +170,8 @@ export function Capabilities() {
                 const label = t(item.title, lang);
                 const opened = active?.key === key;
                 return (
-                  <li key={key} className="border-t border-rule">
-                    <button type="button" className={`group grid w-full grid-cols-[3rem_minmax(0,1fr)_1.25rem] items-start gap-3 rounded-lg py-4 text-left transition-colors hover:bg-accent-soft focus-visible:bg-accent-soft ${opened ? "bg-accent-soft" : ""}`}
+                  <li key={key} className="border-t border-rule py-1.5">
+                    <button type="button" className={`group grid w-full grid-cols-[3rem_minmax(0,1fr)_1.25rem] items-start gap-3 rounded-lg px-2 py-2.5 sm:px-3 text-left transition-colors hover:bg-accent-soft focus-visible:bg-accent-soft ${opened ? "bg-accent-soft" : ""}`}
                       aria-describedby={opened && active.kind === "tooltip" ? overlayId : undefined}
                       aria-haspopup="dialog"
                       aria-controls={opened && active.kind === "popover" ? overlayId : undefined}
