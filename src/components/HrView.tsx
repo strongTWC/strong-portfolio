@@ -62,7 +62,7 @@ function Step({
   return (
     <details className="group mb-3 rounded-[6px] border border-rule bg-surface px-4 transition-colors duration-200 open:border-accent hover:border-accent">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2 text-lg font-bold hover:text-accent [&::-webkit-details-marker]:hidden">
-        <span className="font-display text-2xl font-extrabold text-accent">
+        <span className="rounded-[4px] border border-rule px-2 py-1 font-display text-xs font-bold tabular-nums text-muted">
           {index}
         </span>
         <h3 className="flex-1">{title}</h3>
@@ -70,7 +70,7 @@ function Step({
           <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
         </span>
       </summary>
-      <div className="grid gap-6 border-t border-rule pt-4 pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-10">
+      <div className={`grid gap-6 border-t border-rule pt-4 pb-6 ${photo ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-10" : ""}`}>
         <div className="min-w-0">{children}</div>
         {photo && (
           <Image
@@ -151,7 +151,7 @@ export function HrView({ lang }: { lang: Lang }) {
               {c("email")}
             </Action>
             <Action href={LINKEDIN}>LinkedIn</Action>
-            <Action href={`${FILES}/resume.pdf`}>{c("resume")}</Action>
+            <Action href="/resume.pdf">{c("resume")}</Action>
           </div>
         </section>
 
@@ -162,6 +162,15 @@ export function HrView({ lang }: { lang: Lang }) {
           <p className="mt-1 mb-4 text-sm text-muted">
             {c("thinkingNote")}
           </p>
+
+          <div id="work-samples" className="mb-6 rounded-[6px] border border-rule bg-surface p-4 sm:p-5">
+            <h3 className="text-lg font-bold">{c("workSamples")}</h3>
+            <p className="mt-1 mb-3 text-sm text-muted">{c("samples")}</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Action href={`${FILES}/work-samples/skincare-30-minute-lesson-plan-v3.pdf`}>{c("lessonPlan")}</Action>
+              <Action href={`${FILES}/work-samples/skincare-floor-coaching-guide-v3.pdf`}>{c("guide")}</Action>
+            </div>
+          </div>
 
           <Step
             index="01"
@@ -237,25 +246,10 @@ export function HrView({ lang }: { lang: Lang }) {
                 ]}
               />
             </Point>
-            <p className="mt-5 mb-3 text-sm text-muted">
-              {c("samples")}
-            </p>
-            <div className="grid gap-3">
-              <Action
-                href={`${FILES}/work-samples/skincare-30-minute-lesson-plan-v3.pdf`}
-              >
-                {c("lessonPlan")}
-              </Action>
-              <Action
-                href={`${FILES}/work-samples/skincare-floor-coaching-guide-v3.pdf`}
-              >
-                {c("guide")}
-              </Action>
-            </div>
           </Step>
         </section>
 
-        <section className="grid gap-6 border-t border-rule py-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12 lg:py-16">
+        <section className="border-t border-rule py-10 lg:py-16">
           <div>
             <h2 className="mb-3 text-2xl leading-snug font-bold lg:text-3xl">
               {c("summary")}
@@ -271,14 +265,6 @@ export function HrView({ lang }: { lang: Lang }) {
               <Action href={`/?lang=${lang}#archive`}>{c("allWork")}</Action>
             </div>
           </div>
-          <Image
-            src="/images/tong-full.webp"
-            alt={c("altFull")}
-            width={1024}
-            height={1536}
-            sizes="(min-width: 1024px) 400px, 240px"
-            className="mx-auto h-auto w-60 lg:w-full"
-          />
         </section>
       </div>
     </main>

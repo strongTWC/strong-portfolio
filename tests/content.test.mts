@@ -63,3 +63,13 @@ test("every competency, framework and tool has a bilingual detail", () => {
     }
   }
 });
+
+
+test("selected cases lead with actual skincare work, then coaching and ADDIE", () => {
+  assert.deepEqual(content.featuredProjects.map((item) => item.slug), [
+    "skincare-sales-boost", "grow-coaching", "luxury-service-protocol",
+  ]);
+  assert.equal(content.featuredProjects[0].category, "initiative");
+  assert.equal(content.featuredProjects[0].status.en, "Completed");
+  assert.equal(content.ui.snapshotTitle.en, "Experience at a glance");
+});

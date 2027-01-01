@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   featuredProjects,
+  hr,
   projects,
   ui,
 } from "@/lib/content";
@@ -67,7 +68,7 @@ export function Work() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
             <Reveal>
               <p className="eyebrow text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                01 — 03
+                {lang === "en" ? "3 CASE STUDIES" : "3 กรณีศึกษา"}
               </p>
               <h2
                 id="work-title"
@@ -109,7 +110,7 @@ export function Work() {
       >
         <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
           <Reveal>
-            <p className="eyebrow mb-3 text-xs font-bold text-accent">{lang === "en" ? "Portfolio Demonstration & Archive" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e08\u0e33\u0e25\u0e2d\u0e07\u0e41\u0e25\u0e30\u0e04\u0e25\u0e31\u0e07\u0e1c\u0e25\u0e07\u0e32\u0e19"}</p>
+            <p className="eyebrow mb-3 text-xs font-bold text-accent">{lang === "en" ? "PROJECT INDEX" : "สารบัญผลงาน"}</p>
             <h2
               id="archive-title"
               className="display text-[clamp(2.6rem,6vw,5.4rem)]"
@@ -170,7 +171,7 @@ export function Work() {
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-3">
                     <h3 className="text-lg font-semibold text-ink">{t(ui[group.key], lang)}</h3>
                     <p className="text-sm text-muted">
-                      {t(items[0].status, lang)} · {items.length}
+                      {items.length}
                     </p>
                   </div>
                   <div
@@ -215,6 +216,14 @@ export function Work() {
   );
 }
 
+function CaseNumber({ index }: { index: string }) {
+  return (
+    <span className="inline-flex items-center rounded-[4px] border border-rule bg-canvas px-2 py-1 font-display text-[11px] font-bold tracking-[0.12em] tabular-nums text-muted">
+      CASE {index}
+    </span>
+  );
+}
+
 function ArchiveCoverCard({
   project,
   src,
@@ -247,16 +256,16 @@ function ArchiveCoverCard({
       </div>
       <div className="flex w-full flex-1 flex-col p-5 md:p-6">
         <div className="flex items-start justify-between gap-2">
-          <span className="display-latin tabular text-5xl text-accent">{project.index}</span>
+          <CaseNumber index={project.index} />
           <div className="flex flex-col items-end gap-1.5">
             {highlighted ? (
               <span className="eyebrow text-[11px] font-bold text-accent">
                 {lang === "en" ? "Featured" : "\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e40\u0e14\u0e48\u0e19"}
               </span>
             ) : null}
-            <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
-              {t(project.status, lang)}
-            </span>
+            {project.category !== "ld" ? (
+              <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">{t(project.status, lang)}</span>
+            ) : null}
           </div>
         </div>
         <h3 className="mt-4 text-xl font-bold leading-snug text-ink">{t(project.title, lang)}</h3>
@@ -312,8 +321,8 @@ function ProjectCard({
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100"
       />
       <div className="flex w-full flex-wrap items-center justify-between gap-2">
-        <span className="display-latin tabular text-3xl text-ink">{project.index}</span>
-        {featured ? (
+        <CaseNumber index={project.index} />
+        {featured && project.category !== "ld" ? (
           <span className="rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold leading-5 text-accent-hover">
             {t(project.status, lang)}
           </span>
@@ -339,7 +348,9 @@ function ProjectCard({
         </ul>
       ) : (
         <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
-          {t(project.summary, lang)}
+          {featured && project.slug === "skincare-sales-boost" && project.facts
+            ? project.facts.slice(0, 2).map((fact) => t(fact, lang)).join(". ") + "."
+            : t(project.summary, lang)}
         </p>
       )}
       <span className="mt-auto block w-full pt-5">
@@ -426,7 +437,7 @@ function CaseDrawer({
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between border-b border-rule px-5 py-4">
-              <p className="display-latin tabular text-3xl">{project.index}</p>
+              <CaseNumber index={project.index} />
               <button
                 ref={closeRef}
                 type="button"
@@ -490,6 +501,17 @@ function CaseDrawer({
                   ))}
                 </ul>
               </div>
+
+              {project.slug === "skincare-sales-boost" ? (
+                <div className="mt-6 border-t border-rule pt-5">
+                  <p className="text-sm font-semibold text-ink">{t(hr.workSamples, lang)}</p>
+                  <p className="mt-2 text-xs leading-6 text-muted">{t(hr.samples, lang)}</p>
+                  <div className="mt-3 grid gap-2">
+                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-30-minute-lesson-plan-v3.pdf">{t(hr.lessonPlan, lang)}</a>
+                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-floor-coaching-guide-v3.pdf">{t(hr.guide, lang)}</a>
+                  </div>
+                </div>
+              ) : null}
 
               {project.casePage ? (
                 <Link href={t(project.casePage, lang)} className="btn btn-primary group mt-8">
