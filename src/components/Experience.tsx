@@ -38,17 +38,19 @@ export function Experience() {
 
         <div className="mt-8 grid items-stretch gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(220px,280px)]">
           <div className="min-w-0 pb-16">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-12">
-          <div className="relative isolate overflow-y-clip lg:contents lg:overflow-visible" data-experience-story>
-            <div className="pointer-events-none sticky top-[4.75rem] z-0 h-0 lg:hidden" data-experience-sticky-portrait>
-              <div className="absolute inset-x-0 top-0 flex h-[min(60svh,460px)] items-end justify-center">
-                <Image
-                  src="/images/tong-fullbody-color-cutout.webp"
-                  alt={t(ui.fullbodyAlt, lang)}
-                  width={424}
-                  height={1429}
-                  className="h-full w-auto object-contain object-bottom"
-                />
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-12 lg:gap-y-10">
+          <div className="relative isolate lg:contents" data-experience-story>
+            <div className="experience-portrait-fade pointer-events-none absolute inset-0 z-0 overflow-y-clip lg:hidden">
+              <div className="sticky top-[4.75rem] h-0" data-experience-sticky-portrait>
+                <div className="absolute inset-x-0 top-0 flex h-[min(60svh,460px)] items-end justify-center">
+                  <Image
+                    src="/images/tong-fullbody-color-cutout.webp"
+                    alt={t(ui.fullbodyAlt, lang)}
+                    width={424}
+                    height={1429}
+                    className="h-full w-auto object-contain object-bottom"
+                  />
+                </div>
               </div>
             </div>
             <div aria-hidden="true" className="h-[min(60svh,460px)] lg:hidden" />
@@ -234,20 +236,20 @@ function CourseList({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <ul className="mt-4">
+      <ul className="mt-4 grid gap-3 lg:block">
         {courses.map((course) => {
           const opened = active?.course.org === course.org;
           return (
-            <li key={course.org} className="border-t border-rule">
+            <li key={course.org} className="rounded-[12px] border border-white/80 bg-surface/80 shadow-[0_4px_16px_rgba(20,20,20,0.045)] lg:rounded-none lg:border-0 lg:border-t lg:border-rule lg:bg-transparent lg:shadow-none">
               <button type="button" aria-haspopup="dialog" aria-expanded={opened} aria-controls={opened ? id : undefined}
                 onClick={(event) => { const anchor = event.currentTarget; setActive(opened ? null : { course, anchor }); }}
-                className={`group flex w-full items-center justify-between gap-3 rounded-[6px] py-4 text-left transition-colors hover:bg-accent-soft focus-visible:bg-accent-soft ${opened ? "bg-accent-soft" : ""}`}>
+                className={`group flex w-full items-center justify-between gap-3 rounded-[12px] px-4 py-4 text-left transition-colors lg:rounded-[6px] lg:px-0 hover:bg-accent-soft focus-visible:bg-accent-soft ${opened ? "bg-accent-soft" : ""}`}>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-ink">{course.org}</span>
                   <span className="mt-1 block text-sm text-ink">{t(course.title, lang)}</span>
                   <span className="mt-1 block text-sm text-muted">{t(course.meta, lang)}</span>
                 </span>
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-[6px] border border-rule text-accent group-hover:border-accent"><ChevronDown aria-hidden="true" className={`size-4 transition-transform ${opened ? "rotate-180" : ""}`} /></span>
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas/60 text-accent group-hover:border-accent lg:rounded-[6px] lg:bg-transparent"><ChevronDown aria-hidden="true" className={`size-4 transition-transform ${opened ? "rotate-180" : ""}`} /></span>
               </button>
             </li>
           );

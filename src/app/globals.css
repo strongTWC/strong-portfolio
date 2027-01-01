@@ -212,3 +212,9 @@ footer[id] {
     backdrop-filter: none;
   }
 }
+
+/* Let the locked portrait dissolve at the education boundary, not the text. */
+.experience-portrait-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 88px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 88px), transparent 100%);
+}
