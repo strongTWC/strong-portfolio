@@ -65,8 +65,8 @@ export function Work() {
   return (
     <>
       <section id="work" className="border-b border-rule" aria-labelledby="work-title">
-        <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-24 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+        <div className="mx-auto w-full max-w-[1280px] px-5 pb-12 pt-14 sm:px-8 lg:pb-16 lg:pt-24">
+          <div className="grid gap-6 lg:gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
             <Reveal>
               <p className="eyebrow text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {lang === "en" ? "3 CASE STUDIES" : "3 กรณีศึกษา"}
@@ -89,13 +89,12 @@ export function Work() {
               </a>
             </Reveal>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
               {featuredProjects.map((project, index) => (
-                <Reveal key={project.slug} delay={index * 0.06}>
-                  <ProjectCard
+                <Reveal key={project.slug} delay={index * 0.06} className={project.slug === "skincare-sales-boost" ? "sm:col-span-2" : undefined}>
+                  <FeaturedCaseCard
                     project={project}
                     onOpen={() => setActive(project)}
-                    featured
                   />
                 </Reveal>
               ))}
@@ -292,6 +291,42 @@ function ArchiveCoverCard({
   );
 }
 
+function FeaturedCaseCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const { lang } = useLanguage();
+  const highlighted = project.slug === "skincare-sales-boost";
+  return (
+    <button type="button" onClick={onOpen}
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[6px] border p-4 text-left shadow-[0_1px_2px_rgba(20,20,20,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_14px_30px_rgba(20,20,20,0.09)] active:translate-y-0 active:scale-[0.99] sm:p-5 ${highlighted ? "border-accent/30 bg-accent-soft" : "border-rule bg-surface"}`}>
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-accent transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+      <div className={`grid w-full gap-4 ${highlighted ? "sm:grid-cols-[minmax(0,1fr)_minmax(100px,0.4fr)]" : ""}`}>
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <CaseNumber index={project.index} />
+            {highlighted ? <span className="rounded-[4px] bg-surface px-2 py-1 text-xs font-semibold text-accent">{t(project.status, lang)}</span> : null}
+          </div>
+          <h3 className={`mt-3 font-bold leading-snug text-ink ${highlighted ? "text-xl sm:text-2xl" : "text-lg"}`}>{t(project.title, lang)}</h3>
+          {highlighted && project.facts ? (
+            <ul className="mt-2 space-y-1 text-sm leading-6 text-ink">
+              {project.facts.slice(0, 2).map((fact) => <li key={fact.en}>{t(fact, lang)}</li>)}
+            </ul>
+          ) : <p className="mt-2 text-sm leading-6 text-muted">{t(project.summary, lang)}</p>}
+        </div>
+        {highlighted ? (
+          <div className="relative hidden min-h-[110px] overflow-hidden rounded-[4px] border border-rule sm:block">
+            <Image src="/images/archive/cover-09.jpg" alt="" fill sizes="(min-width: 1024px) 230px, 180px" className="object-cover grayscale contrast-105" />
+          </div>
+        ) : null}
+      </div>
+      <span className="mt-auto block w-full pt-4">
+        <span className="flex min-h-11 items-center justify-between gap-2 border-t border-rule pt-3 text-sm font-semibold text-accent">
+          {t(ui.openCase, lang)}
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-accent transition-colors group-hover:bg-accent group-hover:text-surface"><ArrowRight className="size-4" strokeWidth={1.6} aria-hidden="true" /></span>
+        </span>
+      </span>
+    </button>
+  );
+}
+
 function ProjectCard({
   project,
   onOpen,
@@ -438,7 +473,7 @@ function CaseDrawer({
             exit={{ x: 40 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-center justify-between border-b border-rule px-5 py-4">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-rule bg-canvas/95 px-5 py-3 backdrop-blur-md">
               <CaseNumber index={project.index} />
               <button
                 ref={closeRef}
@@ -467,24 +502,29 @@ function CaseDrawer({
                 {t(project.summary, lang)}
               </p>
 
-              <DrawerBlock label={t(ui.context, lang)} body={t(project.context, lang)} />
-              <DrawerBlock
-                label={t(ui.framework, lang)}
-                body={t(project.framework, lang)}
-              />
-
               {project.facts ? (
-                <div className="mt-6 border-t border-rule pt-5">
-                  <p className="eyebrow text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                <div className="mt-4 rounded-[6px] border border-accent/15 bg-accent-soft p-4">
+                  <p className="eyebrow text-xs font-bold uppercase tracking-[0.14em] text-accent">
                     {t(ui.facts, lang)}
                   </p>
                   <ul className="mt-3 space-y-2">
                     {project.facts.map((item) => (
-                      <li key={item.en} className="border-b border-rule pb-2 text-sm leading-6 text-ink">
+                      <li key={item.en} className="text-sm leading-6 text-ink">
                         {t(item, lang)}
                       </li>
                     ))}
                   </ul>
+                </div>
+              ) : null}
+
+              {project.slug === "skincare-sales-boost" ? (
+                <div className="mt-4 rounded-[6px] border border-rule bg-surface p-4">
+                  <p className="text-sm font-semibold text-ink">{t(hr.workSamples, lang)}</p>
+                  <p className="mt-2 text-xs leading-6 text-muted">{t(hr.samples, lang)}</p>
+                  <div className="mt-3 grid gap-2">
+                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-30-minute-lesson-plan-v3.pdf">{t(hr.lessonPlan, lang)}</a>
+                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-floor-coaching-guide-v3.pdf">{t(hr.guide, lang)}</a>
+                  </div>
                 </div>
               ) : null}
 
@@ -496,7 +536,7 @@ function CaseDrawer({
                   {project.deliverables.map((item) => (
                     <li
                       key={item.en}
-                      className="border-b border-rule pb-2 text-sm leading-6 text-ink"
+                      className="text-sm leading-6 text-ink"
                     >
                       {t(item, lang)}
                     </li>
@@ -504,19 +544,8 @@ function CaseDrawer({
                 </ul>
               </div>
 
-              {project.slug === "skincare-sales-boost" ? (
-                <div className="mt-6 border-t border-rule pt-5">
-                  <p className="text-sm font-semibold text-ink">{t(hr.workSamples, lang)}</p>
-                  <p className="mt-2 text-xs leading-6 text-muted">{t(hr.samples, lang)}</p>
-                  <div className="mt-3 grid gap-2">
-                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-30-minute-lesson-plan-v3.pdf">{t(hr.lessonPlan, lang)}</a>
-                    <a className="btn btn-outline text-sm" href="https://tawatchai-portfolio-nine.vercel.app/work-samples/skincare-floor-coaching-guide-v3.pdf">{t(hr.guide, lang)}</a>
-                  </div>
-                </div>
-              ) : null}
-
               {project.casePage ? (
-                <Link href={t(project.casePage, lang)} className="btn btn-primary group mt-8">
+                <Link href={t(project.casePage, lang)} className="btn btn-primary group mt-5">
                   {t(ui.fullCase, lang)}
                   <ArrowRight
                     className="size-4 transition-transform duration-150 group-hover:translate-x-1"
@@ -530,7 +559,7 @@ function CaseDrawer({
                   href={project.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-primary group mt-8"
+                  className="btn btn-primary group mt-5"
                 >
                   {t(ui.openLive, lang)}
                   <ArrowUpRight
@@ -539,6 +568,8 @@ function CaseDrawer({
                   />
                 </a>
               ) : null}
+              {project.slug !== "skincare-sales-boost" ? <DrawerBlock label={t(ui.context, lang)} body={t(project.context, lang)} /> : null}
+              <DrawerBlock label={t(ui.framework, lang)} body={t(project.framework, lang)} />
             </div>
           </motion.aside>
         </motion.div>
