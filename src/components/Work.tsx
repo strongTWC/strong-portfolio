@@ -340,7 +340,8 @@ function ProjectCard({
   const { lang } = useLanguage();
   // In the archive the group heading carries the status, and each type gets its own density.
   const compact = !featured && project.category === "app";
-  const hasVideo = project.slug === "beautrium-interview-studio";
+  const videoSeconds = project.slug === "konvy-ba-studio" ? "31.5" : project.slug === "beautrium-interview-studio" ? "26" : null;
+  const hasVideo = videoSeconds !== null;
   const points =
     !featured && project.category === "initiative"
       ? (project.facts ?? project.deliverables)
@@ -365,7 +366,7 @@ function ProjectCard({
         {hasVideo ? (
           <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-accent-soft px-2 py-1 text-xs font-semibold text-accent-hover">
             <Play aria-hidden="true" className="size-3.5" />
-            {lang === "th" ? "วิดีโอ 26 วิ" : "26s video"}
+            {lang === "th" ? `วิดีโอ ${videoSeconds} วิ` : `${videoSeconds}s video`}
           </span>
         ) : null}
         {featured && project.category !== "ld" ? (
@@ -420,6 +421,7 @@ function CaseDrawer({
 }) {
   const { lang } = useLanguage();
   const reduced = usePrefersReducedMotion();
+  const isKonvyVideo = project?.slug === "konvy-ba-studio";
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -511,28 +513,28 @@ function CaseDrawer({
                 {t(project.summary, lang)}
               </p>
 
-              {project.slug === "beautrium-interview-studio" ? (
+              {(isKonvyVideo || project.slug === "beautrium-interview-studio") ? (
                 <figure className="mt-4 rounded-[10px] border border-rule bg-surface p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="eyebrow text-xs font-bold text-accent">{lang === "th" ? "ตัวอย่างผลงานส่วนตัว" : "Independent portfolio concept"}</p>
-                    <span className="rounded-[4px] bg-canvas px-2 py-1 text-xs font-semibold text-muted">0:26</span>
+                    <span className="rounded-[4px] bg-canvas px-2 py-1 text-xs font-semibold text-muted">{isKonvyVideo ? "0:31.5" : "0:26"}</span>
                   </div>
-                  <h3 className="mt-2 text-lg font-semibold leading-snug">BEAUTRIUM Mobile UI Demo</h3>
-                  <p className="mt-2 text-sm leading-6 text-ink">{lang === "th" ? "ถาม 3 ข้อ · เปรียบเทียบสูตร · Microlearning พร้อม Feedback" : "Three questions · product comparison · microlearning with feedback"}</p>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug">{isKonvyVideo ? "KONVY Training Excellence" : "BEAUTRIUM Mobile UI Demo"}</h3>
+                  <p className="mt-2 text-sm leading-6 text-ink">{isKonvyVideo ? (lang === "th" ? "เทียบกันแดด · เทียบราคาหน้าร้านกับแอป · โปรโมชันและบทพูดสำหรับ BA" : "Sunscreen comparison · store vs. app prices · promotional guidance and talking points for BAs") : (lang === "th" ? "ถาม 3 ข้อ · เปรียบเทียบสูตร · Microlearning พร้อม Feedback" : "Three questions · product comparison · microlearning with feedback")}</p>
                   <video
                     className="mx-auto mt-4 block aspect-[9/16] max-h-[64svh] w-full max-w-[300px] rounded-[8px] bg-ink object-contain"
                     controls
                     playsInline
                     preload="none"
-                    poster="/videos/beautrium-mobile-ui-poster.jpg"
-                    aria-label={lang === "th" ? "วิดีโอตัวอย่างการใช้งาน BEAUTRIUM Mobile UI ความยาว 26 วินาที" : "BEAUTRIUM Mobile UI demo video, 26 seconds"}
-                    aria-describedby="beautrium-video-note"
+                    poster={isKonvyVideo ? "/videos/konvy-training-excellence-poster.jpg" : "/videos/beautrium-mobile-ui-poster.jpg"}
+                    aria-label={isKonvyVideo ? (lang === "th" ? "วิดีโอตัวอย่าง KONVY Training Excellence ความยาว 31.5 วินาที" : "KONVY Training Excellence demo video, 31.5 seconds") : (lang === "th" ? "วิดีโอตัวอย่างการใช้งาน BEAUTRIUM Mobile UI ความยาว 26 วินาที" : "BEAUTRIUM Mobile UI demo video, 26 seconds")}
+                    aria-describedby={isKonvyVideo ? "konvy-video-note" : "beautrium-video-note"}
                   >
-                    <source src="/videos/beautrium-mobile-ui.mp4" type="video/mp4" />
+                    <source src={isKonvyVideo ? "/videos/konvy-training-excellence.mp4" : "/videos/beautrium-mobile-ui.mp4"} type="video/mp4" />
                     {lang === "th" ? "เบราว์เซอร์นี้ไม่รองรับการเล่นวิดีโอ" : "Your browser does not support this video."}
                   </video>
-                  <figcaption id="beautrium-video-note" className="mt-4 text-xs leading-5 text-muted">
-                    {lang === "th" ? "ต้นแบบอิสระโดย TAWATCHAI JARCHAIYAPHUM ไม่ใช่แอปทางการของ BEAUTRIUM ข้อมูล ราคา คะแนน 10/10 แผนทดลอง 30 วัน และเป้าหมาย 80% เป็นตัวอย่างหรือข้อเสนอ ไม่ใช่ผลการใช้งานจริง" : "Independent concept by TAWATCHAI JARCHAIYAPHUM, not an official BEAUTRIUM application. Data, prices, the 10/10 score, 30-day pilot and 80% target are illustrative or proposed, not measured results."}
+                  <figcaption id={isKonvyVideo ? "konvy-video-note" : "beautrium-video-note"} className="mt-4 text-xs leading-5 text-muted">
+                    {isKonvyVideo ? (lang === "th" ? "แนวคิดอิสระโดย TAWATCHAI JARCHAIYAPHUM ไม่ใช่แอปทางการของ KONVY ราคา โปรโมชัน และข้อมูลบนหน้าจอเป็นตัวอย่าง ไม่ใช่ข้อมูลสดหรือผลการใช้งานจริง" : "Independent concept by TAWATCHAI JARCHAIYAPHUM, not an official KONVY application. Prices, promotions and on-screen data are illustrative, not live information or measured results.") : (lang === "th" ? "ต้นแบบอิสระโดย TAWATCHAI JARCHAIYAPHUM ไม่ใช่แอปทางการของ BEAUTRIUM ข้อมูล ราคา คะแนน 10/10 แผนทดลอง 30 วัน และเป้าหมาย 80% เป็นตัวอย่างหรือข้อเสนอ ไม่ใช่ผลการใช้งานจริง" : "Independent concept by TAWATCHAI JARCHAIYAPHUM, not an official BEAUTRIUM application. Data, prices, the 10/10 score, 30-day pilot and 80% target are illustrative or proposed, not measured results.")}
                   </figcaption>
                 </figure>
               ) : null}
