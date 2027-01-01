@@ -115,7 +115,7 @@ export function Capabilities() {
         ref={overlay}
         role={active.kind === "tooltip" ? "tooltip" : "dialog"}
         aria-label={active.kind === "popover" ? active.label : undefined}
-        className="fixed z-[70] overflow-y-auto rounded-[6px] border border-rule border-t-[3px] border-t-accent bg-surface p-4 text-ink shadow-[0_12px_32px_rgba(20,20,20,0.15)]"
+        className={`fixed z-[70] overflow-y-auto rounded-[6px] border border-rule border-t-[3px] border-t-accent p-4 text-ink shadow-[0_12px_32px_rgba(20,20,20,0.15)] ${active.kind === "popover" ? "popover-glass" : "bg-surface"}`}
         style={{ width, left, ...(useAbove ? { bottom: window.innerHeight - rect.top + 8 } : { top: rect.bottom + 8 }), maxHeight: Math.max(100, Math.min(340, useAbove ? above : below)) }}
         onPointerEnter={clearTimer}
         onPointerLeave={() => { if (active.kind === "tooltip" && !active.anchor.matches(":focus-visible")) hideTip(active.key); }}

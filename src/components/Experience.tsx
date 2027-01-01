@@ -220,7 +220,7 @@ function CourseList({ lang }: { lang: Lang }) {
     const useAbove = below < 230 && above > below;
     return createPortal(
       <div id={id} ref={panelRef} role="dialog" aria-label={t(course.title, lang)}
-        className="fixed z-[70] overflow-y-auto rounded-[6px] border border-rule border-t-[3px] border-t-accent bg-surface p-4 text-ink shadow-[0_12px_32px_rgba(20,20,20,0.15)]"
+        className="popover-glass fixed z-[70] overflow-y-auto rounded-[6px] border border-rule border-t-[3px] border-t-accent p-4 text-ink shadow-[0_12px_32px_rgba(20,20,20,0.15)]"
         style={{ width, left, ...(useAbove ? { bottom: window.innerHeight - rect.top + 8 } : { top: rect.bottom + 8 }), maxHeight: Math.max(100, Math.min(340, useAbove ? above : below)) }}>
         <div className="flex items-start justify-between gap-3">
           <div><p className="text-xs font-semibold text-accent">{course.org}</p><p className="mt-1 text-base font-bold">{t(course.title, lang)}</p></div>
